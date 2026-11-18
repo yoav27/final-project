@@ -15,6 +15,12 @@ namespace final_project.Pages
         // משתנה לאחסון סך כל המשתמשים במערכת (מוצג בכרטיסייה הראשונה)
         public int TotalUsers { get; set; }
 
+        // משתנה לשמירת סוג מסד הנתונים עבור תצוגת הסטטוס
+        public string DatabaseType { get; set; } = "PostgreSQL";
+
+        // משתנה לשמירת מצב החיבור הנוכחי למסד הנתונים
+        public string DatabaseStatus { get; set; } = "לא מחובר";
+
         // רשימה לאחסון המשתמשים שנשלפו מתוך בסיס הנתונים (מוצגים בטבלה)
         public List<UserModel> RecentUsers { get; set; } = new List<UserModel>();
 
@@ -63,6 +69,9 @@ namespace final_project.Pages
                 {
                     conn.Open(); // פתיחת החיבור מול מסד הנתונים
 
+                    // אם החיבור נפתח בהצלחה, מעדכנים את סטטוס החיבור למחובר תקין
+                    DatabaseStatus = "מחובר תקין";
+
                     // 1. שאילתת SQL לשליפת סך כל השורות בטבלת users
                     string countQuery = "SELECT COUNT(*) FROM users";
                     using (var cmdCount = new NpgsqlCommand(countQuery, conn))
@@ -100,6 +109,9 @@ namespace final_project.Pages
             }
             catch (Exception ex)
             {
+                // עדכון סטטוס החיבור לשגיאה במידה והתקשורת נכשלה
+                DatabaseStatus = "שגיאה בחיבור";
+
                 // הדפסת הודעת שגיאה במידה והשליפה נכשלה
                 Console.WriteLine($"Error reading from PostgreSQL: {ex.Message}");
             }

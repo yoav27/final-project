@@ -1,35 +1,28 @@
-using Npgsql;
+using Npgsql; // ייבוא ספריית Npgsql לעבודה מול מסד נתונים PostgreSQL
 
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args); // יצירת בונה האפליקציה וטעינת הגדרות הפרויקט
 
-// קריאת מחרוזת החיבור מתוך appsettings.json
-string connectionString = builder.Configuration.GetConnectionString("DefaultConnection")!;
+builder.Services.AddRazorPages(); // הוספת תמיכה בדפי Razor Pages
+builder.Services.AddSession(); // הפעלת שירותי Session לשמירת פרטי המשתמש המחובר (כמו האימייל) בין עמודים
 
-// פתיחת חיבור בסיסית למסד הנתונים
-using var conn = new NpgsqlConnection(connectionString);
-conn.Open();
+var app = builder.Build(); // בניית אפליקציית השרת
 
-// Add services to the container.
-builder.Services.AddRazorPages();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+if (!app.Environment.IsDevelopment()) // בדיקה האם האפליקציה רצה בסביבת ייצור (Production) ולא בפיתוח
 {
-    app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+    app.UseExceptionHandler("/Error"); // הפניה לעמוד שגיאות כללי במקרה של תקלה בסביבת ייצור
+    app.UseHsts(); // הפעלת אבטחת HSTS לחיבור מאובטח
 }
 
-app.UseHttpsRedirection();
+app.UseHttpsRedirection(); // הפניה אוטומטית של בקשות HTTP לפרוטוקול המאובטח HTTPS
 
-app.UseRouting();
+app.UseRouting(); // הפעלת מנגנון ניתוב הבקשות של האפליקציה
 
-app.UseAuthorization();
+app.UseSession(); // הפעלת השימוש ב-Session עבור כל בקשה נכנסת (חובה למקם לפני MapRazorPages)
 
-app.MapStaticAssets();
-app.MapRazorPages()
-   .WithStaticAssets();
+app.UseAuthorization(); // הפעלת מנגנון הרשאות וגישה
 
-app.Run();
+app.MapStaticAssets(); // מיפוי קבצים סטטיים (CSS, JavaScript ותמונות)
+app.MapRazorPages() // מיפוי הנתיבים של דפי ה-Razor Pages
+   .WithStaticAssets(); // קישור הקבצים הסטטיים לדפי ה-Razor
+
+app.Run(); // הפעלת השרת והתחלת האזנה לבקשות

@@ -1,0 +1,62 @@
+﻿@page
+@model final_project.Pages.SocketShareModel
+@{
+    // הגדרת משתנים ועיצוב בתוך בלוק C# אחד כדי להימנע משימוש מופרז בסימני @
+    Layout = null; // ביטול שימוש בתבנית העיצוב המרכזית (Layout) כדי לתת עיצוב עצמאי
+    string pageTitle = "בדיקת Socket TCP"; // שמירת כותרת העמוד במשתנה מחרוזת
+}
+
+<!DOCTYPE html>
+<!-- הצהרת תקן HTML5 עבור הדפדפן -->
+
+<html lang="he" dir="rtl">
+<!-- פתיחת תגית HTML עם הגדרת שפה עברית וכיווניות מימין לשמאל -->
+
+<head>
+    <!-- פתיחת אזור הראש המכיל מטא-דאטה והגדרות עמוד -->
+
+    <meta charset="utf-8" />
+    <!-- הגדרת קידוד תווים UTF-8 לתמיכה מלאה בעברית -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- הגדרת התאמה למכשירים ניידים ומסכים בגדלים שונים -->
+
+    <title>@pageTitle</title>
+    <!-- הזרקת כותרת העמוד מתוך המשתנה שהגדרנו בבלוק למעלה -->
+
+</head>
+<!-- סגירת אזור הראש -->
+
+<body style="font-family: sans-serif; padding: 20px;">
+    <!-- פתיחת גוף העמוד עם עיצוב בסיסי של פונט ומרווחים -->
+
+    <h1>בדיקת Socket TCP</h1>
+    <!-- כותרת ראשית של העמוד -->
+
+    <p>עמוד זה מיועד לבדיקת חיבור בין שרת ללקוח.</p>
+    <!-- טקסט הסבר קצר על מטרת העמוד -->
+
+    <form method="post">
+        <!-- טופס לשליחת בקשת POST מול השרת -->
+
+        <button type="submit" asp-page-handler="RunSocketDemo" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">
+            הפעל בדיקת חיבור Socket (TCP)
+        </button>
+        <!-- כפתור שמפעיל את מתודת OnPostRunSocketDemo בקוד ה-CS -->
+
+    </form>
+    <!-- סגירת הטופס -->
+
+    <hr style="margin-top: 20px;" />
+    <!-- קו מפריד עיצובי -->
+
+    <h3>סטטוס תקשורת:</h3>
+    <!-- כותרת עבור תוצאת התקשורת -->
+
+    <p style="font-weight: bold; color: blue;">@Model.ServerStatus</p>
+    <!-- הצגת משתנה הסטטוס מתוך מחלקת ה-PageModel -->
+
+</body>
+<!-- סגירת גוף העמוד -->
+
+</html>

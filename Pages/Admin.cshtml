@@ -1,33 +1,33 @@
 @page
 
-@* חיבור הדף למחלקת ה-Model ב-C# (AdminModel) שדרכה מתקבלים הנתונים מ-PostgreSQL *@
+@* חיבור הדף למחלקת ה-Model ב-C# (AdminModel) *@
 @model final_project.Pages.AdminModel
 
 @{
-    // ביטול שימוש ב-Layout הדיפולטי של הפרויקט כדי לאפשר עיצוב עצמאי מלא
+    // ביטול שימוש ב-Layout הדיפולטי לקבלת עיצוב עצמאי מלא
     Layout = null;
     
-    // הגדרת כותרת הדף שתוצג בלשונית הדפדפן
+    // הגדרת כותרת הדף בלשונית הדפדפן
     ViewData["Title"] = "לוח בקרה - ניהול";
 }
 
 <!DOCTYPE html>
-@* הגדרת השפה כעברית (he) והגדרת כיווניות הטקסט מימין לשמאל (RTL) *@
+@* הגדרת השפה כעברית וכיווניות מימין לשמאל (RTL) *@
 <html lang="he" dir="rtl">
 <head>
-    @* קידוד תווים תואם עברית (UTF-8) *@
+    @* קידוד תווים UTF-8 לתמיכה מלאה בעברית *@
     <meta charset="utf-8" />
     
-    @* התאמת הדף למסכי ניידים ומחשבים (Responsive Design) *@
+    @* התאמת הדף למסכים שונים *@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    @* הצגת כותרת הדף מתוך משתנה ה-ViewData *@
+    @* הצגת כותרת הדף *@
     <title>@ViewData["Title"]</title>
     
-    @* טעינת הפונט Rubik מ-Google Fonts מותאם לעברית *@
+    @* טעינת הפונט Rubik מ-Google Fonts *@
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
     
-    @* טעינת ספריית האייקונים FontAwesome לשימוש באייקונים מעוצבים *@
+    @* טעינת ספריית האייקונים FontAwesome *@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <style>
@@ -87,6 +87,7 @@
             text-decoration: none; /* ביטול קו תחתון של קישור */
             font-size: 15px; /* גודל טקסט תפריט */
             transition: all 0.25s ease; /* מעבר חלק בשינוי צבעים */
+            cursor: pointer; /* שינוי הסמן ליד בעת מעבר */
         }
 
         /* עיצוב כפתור פעיל (Active) או בעת מעבר עכבר (Hover) */
@@ -195,7 +196,7 @@
             font-weight: 400;
         }
 
-        /* ================= פאנל לבן מעוצב עטיפה לטבלה ================= */
+        /* ================= פאנל לבן מעוצב עטיפה לטבלה ולסטטוס ================= */
         .panel {
             background-color: #ffffff; /* רקע לבן */
             padding: 22px; /* מרווח פנימי */
@@ -311,6 +312,18 @@
             align-items: center; /* יישור אנכי למרכז */
             gap: 12px; /* רווח בין תגית "פעיל" לכפתור המחיקה */
         }
+
+        /* מחלקה להסתרת לשונית לא פעילה */
+        .tab-content {
+            display: none;
+        }
+
+        /* מחלקה להצגת לשונית פעילה */
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
     </style>
 </head>
 <body>
@@ -323,12 +336,16 @@
                 <i class="fa-solid fa-shield-halved"></i> מערכת ניהול
             </div>
 
-            <!-- תפריט הניווט הראשי - מותאם נקי בלבד -->
+            <!-- תפריט הניווט הראשי בלשוניות (Tabs) -->
             <ul class="sidebar-menu">
-                @* פריט תפריט פעיל: תמונת מצב *@
-                <li class="active"><a href="#"><i class="fa-solid fa-chart-pie"></i> תמונת מצב</a></li>
-                @* פריט תפריט משני: הגדרות מערכת *@
-                <li><a href="#"><i class="fa-solid fa-sliders"></i> הגדרות מערכת</a></li>
+                @* פריט תפריט 1: תמונת מצב (פעיל כברירת מחדל) *@
+                <li id="tab-overview-btn" class="active" onclick="switchTab('overview')">
+                    <a><i class="fa-solid fa-chart-pie"></i> תמונת מצב</a>
+                </li>
+                @* פריט תפריט 2: סטטוס שרת *@
+                <li id="tab-status-btn" onclick="switchTab('status')">
+                    <a><i class="fa-solid fa-server"></i> סטטוס שרת</a>
+                </li>
             </ul>
         </div>
 
@@ -357,91 +374,146 @@
         <!-- אזור תוכן הדשבורד -->
         <div class="dashboard-content">
             
-            <!-- כרטיסיות מדדים מובילות (KPI Cards) - 2 כרטיסיות בלבד בפריסה נקייה -->
-            <div class="cards-grid">
+            <!-- ================= לשונית 1: תמונת מצב (ללא סטטוס שרת!) ================= -->
+            <div id="tab-overview" class="tab-content active">
                 
-                <!-- כרטיסייה 1: שליפת כמות המשתמשים מ-PostgreSQL באמצעות Razor (@Model.TotalUsers) -->
-                <div class="card">
-                    <div class="card-title">משתמשים רשומים במערכת</div>
-                    <div class="card-value">@Model.TotalUsers <span>משתמשים</span></div>
+                <!-- כרטיסיות מדדים מובילות (KPI Cards) -->
+                <div class="cards-grid">
+                    
+                    <!-- כרטיסייה 1: שליפת כמות המשתמשים מ-PostgreSQL באמצעות Razor -->
+                    <div class="card">
+                        <div class="card-title">משתמשים רשומים במערכת</div>
+                        <div class="card-value">@Model.TotalUsers <span>משתמשים</span></div>
+                    </div>
+
+                    <!-- כרטיסייה 2: אינדיקטור חיבור בסיס נתונים -->
+                    <div class="card">
+                        <div class="card-title">סטטוס PostgreSQL</div>
+                        <div class="card-value" style="color: #28a745; font-size: 22px;">מחובר ופעיל</div>
+                    </div>
+
                 </div>
 
-                <!-- כרטיסייה 2: אינדיקטור חיבור בסיס נתונים -->
-                <div class="card">
-                    <div class="card-title">סטטוס PostgreSQL</div>
-                    <div class="card-value" style="color: #28a745; font-size: 22px;">מחובר ופעיל</div>
+                <!-- פאנל טבלת משתמשים ברוחב מלא (100%) -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-users-gear"></i> משתמשים אחרונים שנרשמו
+                        </div>
+                    </div>
+
+                    <!-- טבלת נתוני המשתמשים האמיתיים מ-PostgreSQL -->
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#ID</th>
+                                <th>שם מלא</th>
+                                <th>שם משתמש</th>
+                                <th>אימייל</th>
+                                <th>סטטוס ופעולות</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @* בדיקה: אם קיימים משתמשים שנשלפו מ-PostgreSQL, נציג אותם בלולאה *@
+                            @if (Model.RecentUsers != null && Model.RecentUsers.Count > 0)
+                            {
+                                @* לולאת Razor השרתית: עוברת על כל משתמש אמיתי מ-PostgreSQL ומציגה אותו בטבלה *@
+                                @foreach (var user in Model.RecentUsers)
+                                {
+                                    <tr>
+                                        @* הצגת מזהה המשתמש הבלעדי מתוך ה-DB *@
+                                        <td><strong>#@user.Id</strong></td>
+                                        @* הצגת השם המלא של המשתמש *@
+                                        <td>@user.FullName</td>
+                                        @* הצגת שם המשתמש למערכת *@
+                                        <td>@user.Username</td>
+                                        @* הצגת כתובת הדוא"ל *@
+                                        <td>@user.Email</td>
+                                        @* תא המכיל גם תגית סטטוס וגם כפתור מחיקה *@
+                                        <td>
+                                            <div class="action-cell">
+                                                @* תגית סטטוס פעיל *@
+                                                <span class="badge-active">פעיל</span>
+                                                
+                                                @* טופס שליחת בקשת POST לשרת למחיקת המשתמש הספציפי לפי ה-ID שלו *@
+                                                <form method="post" asp-page-handler="Delete" asp-route-id="@user.Id" onsubmit="return confirm('האם אתה בטוח שברצונך למחוק משתמש זה מ-PostgreSQL?');">
+                                                    @* כפתור מחיקה מעוצב הכולל אייקון פח אשפה *@
+                                                    <button type="submit" class="btn-delete">
+                                                        <i class="fa-regular fa-trash-can"></i> מחיקה
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                @* הודעה במידה ובסיס הנתונים עדיין ריק או לא החזיר שורות *@
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 20px; color: #888;">
+                                        לא נמצאו משתמשים בבסיס הנתונים
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
                 </div>
 
             </div>
 
-            <!-- פאנל טבלת משתמשים ברוחב מלא (100%) -->
-            <div class="panel">
-                <div class="panel-header">
-                    <div class="panel-title">
-                        <i class="fa-solid fa-users-gear"></i> משתמשים אחרונים שנרשמו
+            <!-- ================= לשונית 2: סטטוס שרת (מוצג רק בלחיצה בתפריט הצד!) ================= -->
+            <div id="tab-status" class="tab-content">
+                
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-server"></i> סטטוס שרת ומסד נתונים
+                        </div>
                     </div>
+
+                    <!-- טבלת נתוני סטטוס השרת -->
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>סוג מסד נתונים</th>
+                                <th>מצב מסד נתונים</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>PostgreSQL</strong></td>
+                                <td><span class="badge-active">מחובר תקין</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
 
-                <!-- טבלת נתוני המשתמשים האמיתיים מ-PostgreSQL -->
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#ID</th>
-                            <th>שם מלא</th>
-                            <th>שם משתמש</th>
-                            <th>אימייל</th>
-                            <th>סטטוס ופעולות</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @* בדיקה: אם קיימים משתמשים שנשלפו מ-PostgreSQL, נציג אותם בלולאה *@
-                        @if (Model.RecentUsers != null && Model.RecentUsers.Count > 0)
-                        {
-                            @* לולאת Razor השרתית: עוברת על כל משתמש אמיתי מ-PostgreSQL ומציגה אותו בטבלה *@
-                            @foreach (var user in Model.RecentUsers)
-                            {
-                                <tr>
-                                    @* הצגת מזהה המשתמש הבלעדי מתוך ה-DB *@
-                                    <td><strong>#@user.Id</strong></td>
-                                    @* הצגת השם המלא של המשתמש *@
-                                    <td>@user.FullName</td>
-                                    @* הצגת שם המשתמש למערכת *@
-                                    <td>@user.Username</td>
-                                    @* הצגת כתובת הדוא"ל *@
-                                    <td>@user.Email</td>
-                                    @* תא המכיל גם תגית סטטוס וגם כפתור מחיקה *@
-                                    <td>
-                                        <div class="action-cell">
-                                            @* תגית סטטוס פעיל *@
-                                            <span class="badge-active">פעיל</span>
-                                            
-                                            @* טופס שליחת בקשת POST לשרת למחיקת המשתמש הספציפי לפי ה-ID שלו *@
-                                            <form method="post" asp-page-handler="Delete" asp-route-id="@user.Id" onsubmit="return confirm('האם אתה בטוח שברצונך למחוק משתמש זה מ-PostgreSQL?');">
-                                                @* כפתור מחיקה מעוצב הכולל אייקון פח אשפה *@
-                                                <button type="submit" class="btn-delete">
-                                                    <i class="fa-regular fa-trash-can"></i> מחיקה
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </td>
-                                </tr>
-                            }
-                        }
-                        else
-                        {
-                            @* הודעה במידה ובסיס הנתונים עדיין ריק או לא החזיר שורות *@
-                            <tr>
-                                <td colspan="5" style="text-align: center; padding: 20px; color: #888;">
-                                    לא נמצאו משתמשים בבסיס הנתונים
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
             </div>
 
         </div>
     </div>
 
+    <!-- סקריפט מעבר בלחיצה בין הכרטיסיות בתפריט הניווט הצידי -->
+    <script>
+        function switchTab(tabName) {
+            // הסרת מחלקת active מכל התפריטים
+            document.getElementById('tab-overview-btn').classList.remove('active');
+            document.getElementById('tab-status-btn').classList.remove('active');
+
+            // הסרת מחלקת active מכל התוכן
+            document.getElementById('tab-overview').classList.remove('active');
+            document.getElementById('tab-status').classList.remove('active');
+
+            // הפעלת התפריט והתוכן שנבחרו
+            if (tabName === 'overview') {
+                document.getElementById('tab-overview-btn').classList.add('active');
+                document.getElementById('tab-overview').classList.add('active');
+            } else if (tabName === 'status') {
+                document.getElementById('tab-status-btn').classList.add('active');
+                document.getElementById('tab-status').classList.add('active');
+            }
+        }
+    </script>
 </body>
 </html>
