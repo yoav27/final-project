@@ -7,18 +7,16 @@
     // ביטול תבנית העיצוב הכללית לטובת ממשק עבודה מלא
     Layout = null;
 }
-
 <!DOCTYPE html>
- <!-- הצהרת תקן HTML5 לדפדפן -->
+<!-- הצהרת תקן HTML5 לדפדפן -->
 <html lang="en">
- <!-- פתיחת תגית השורש והגדרת שפת המסמך לאנגלית -->
+<!-- פתיחת תגית השורש והגדרת שפת המסמך לאנגלית -->
 <head>
     <!-- פתיחת אזור ההגדרות הטכניות של הדף -->
     <meta charset="UTF-8" /> <!-- הגדרת קידוד תווים -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- התאמת תצוגת העמוד למסכים שונים -->
     <title>@ViewData["Title"]</title> <!-- הצגת כותרת הדף בלשונית הדפדפן -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- טעינת ספריית האייקונים Font Awesome -->
-
     <style>
         /* פתיחת בלוק הגדרות העיצוב (CSS) */
         * { /* איפוס הגדרות ברירת מחדל לכל האלמנטים */
@@ -28,7 +26,6 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* הגדרת גופן מערכת מודרני */
         }
         /* סגירת הגדרת כל האלמנטים */
-
         body { /* עיצוב גוף העמוד הראשי */
             background-color: #faf9f6; /* רקע שמנת-בהיר חמים המשתלב עם הזהב */
             color: #3d3b36; /* צבע טקסט אפור-חום כהה תואם לדפי ההתחברות */
@@ -37,7 +34,6 @@
             overflow: hidden; /* מניעת פסי גלילה חיצוניים */
         }
         /* סגירת עיצוב body */
-
         .sidebar { /* עיצוב עמודת הניווט השמאלית */
             width: 260px; /* רוחב רגיל של הסרגל הצדדי */
             background-color: #ffffff; /* רקע לבן נקי */
@@ -49,13 +45,11 @@
             flex-shrink: 0; /* מניעת התכווצות לא רצויה */
         }
             /* סגירת עיצוב sidebar */
-
             .sidebar.collapsed { /* עיצוב הסרגל הצדדי כאשר המשתמש מכווץ אותו */
                 width: 78px; /* רוחב מצומצם המציג רק אייקונים */
                 padding: 20px 10px; /* התאמת הריווח הפנימי למצב מכווץ */
             }
         /* סגירת עיצוב sidebar.collapsed */
-
         .brand-header { /* כותרת הלוגו בראש הסרגל הצדדי */
             display: flex; /* סידור האייקון והשם בשורה */
             align-items: center; /* יישור אנכי למרכז */
@@ -68,19 +62,16 @@
             overflow: hidden; /* הסתרת טקסט חורג בעת כיווץ */
         }
         /* סגירת עיצוב brand-header */
-
         .brand-icon { /* עיצוב אייקון התיקייה בלוגו */
             font-size: 26px; /* גודל אייקון בולט */
             color: #e3b02b; /* צבע זהב ממותג */
             flex-shrink: 0; /* שמירה על גודל האייקון גם כשהסרגל מכווץ */
         }
         /* סגירת עיצוב brand-icon */
-
         .sidebar.collapsed .hide-on-collapse { /* הסתרת טקסטים כשהסרגל מכווץ */
             display: none; /* העלמת הטקסט והשארת האייקון בלבד */
         }
         /* סגירת עיצוב hide-on-collapse */
-
         .btn-upload-main { /* כפתור העלאת קובץ ראשי בסגנון הזהב של המותג */
             width: 100%; /* רוחב מלא */
             background: linear-gradient(135deg, #e3b02b 0%, #c48a00 100%); /* מעבר צבעים זהב זהה לדף ההתחברות */
@@ -100,13 +91,11 @@
             margin-bottom: 24px; /* רווח מתחת לכפתור */
         }
             /* סגירת עיצוב btn-upload-main */
-
             .btn-upload-main:hover { /* אפקט מעבר עכבר על כפתור ההעלאה */
                 transform: translateY(-1px); /* הרמה קלה כלפי מעלה */
                 box-shadow: 0 6px 16px rgba(227, 176, 43, 0.4); /* חיזוק ההצללה */
             }
         /* סגירת עיצוב hover */
-
         .nav-menu { /* רשימת קישורי הניווט בתפריט הצדדי */
             display: flex; /* סידור גמיש */
             flex-direction: column; /* פריטים זה מתחת לזה */
@@ -114,7 +103,6 @@
             flex: 1; /* מילוי הגובה הפנוי ודחיפת מד האחסון לתחתית */
         }
         /* סגירת עיצוב nav-menu */
-
         .nav-item { /* עיצוב פריט ניווט בודד בתפריט */
             display: flex; /* סידור האייקון והטקסט בשורה */
             align-items: center; /* יישור אנכי למרכז */
@@ -129,571 +117,707 @@
             white-space: nowrap; /* מניעת שבירת שורה */
         }
             /* סגירת עיצוב nav-item */
-
-            .nav-item:hover { /* עיצוב פריט תפריט במעבר עכבר */
+            .nav-item:hover { /* מצב מעבר עכבר על פריט ניווט */
                 background-color: #fbf6e8; /* רקע צהבהב בהיר מאוד */
                 color: #c48a00; /* טקסט זהב כהה */
             }
-            /* סגירת עיצוב hover */
-
-            .nav-item.active { /* עיצוב הקטגוריה הפעילה כרגע */
+            /* סגירת עיצוב hover לפריט ניווט */
+            .nav-item.active { /* פריט ניווט פעיל שנבחר כרגע */
                 background-color: #fdf3d7; /* רקע זהב בהיר מודגש */
                 color: #b88000; /* טקסט זהב כהה */
-                font-weight: 700; /* הדגשת הטקסט */
+                font-weight: 600; /* הדגשת גופן */
             }
-            /* סגירת עיצוב active */
-
-            .nav-item i { /* עיצוב האייקון בתוך פריט התפריט */
-                font-size: 16px; /* גודל אייקון אחיד */
-                width: 20px; /* רוחב קבוע ליישור אנכי מדויק */
+                /* סגירת עיצוב active לפריט ניווט */
+                .nav-item.active i { /* אייקון בפריט הניווט הפעיל */
+                    color: #c48a00; /* צבע זהב מודגש */
+                }
+            /* סגירת עיצוב nav-item.active i */
+            .nav-item i { /* עיצוב ברירת מחדל לאייקון בפריט ניווט */
+                font-size: 16px; /* גודל האייקון */
+                width: 20px; /* רוחב קבוע למרכוז אנכי ואופקי */
                 text-align: center; /* מרכוז האייקון */
+                flex-shrink: 0; /* מניעת כיווץ האייקון */
             }
-        /* סגירת עיצוב האייקון */
-
-        .storage-box { /* קופסת מד נפח אחסון בתחתית הסרגל הצדדי */
+        /* סגירת עיצוב nav-item i */
+        .storage-box { /* תיבת הצגת מצב האחסון בתחתית הסרגל הצדדי */
             background-color: #faf8f2; /* רקע שמנת עדין */
             border: 1px solid #ece6d5; /* מסגרת דקה */
             border-radius: 10px; /* פינות מעוגלות */
             padding: 14px; /* ריווח פנימי */
-            margin-top: 16px; /* רווח מעל הקופסה */
+            margin-top: auto; /* הצמדה לחלק התחתון של הסרגל */
         }
-        /* סגירת עיצוב storage-box */
-
-        .storage-header { /* כותרת מד האחסון */
-            display: flex; /* סידור בשורה */
-            justify-content: space-between; /* הצמדת הכותרת לשמאל והאחוזים לימין */
-            font-size: 12px; /* גופן קטן */
-            font-weight: 600; /* מודגש */
-            color: #5c5850; /* צבע טקסט */
-            margin-bottom: 8px; /* רווח לפני פס ההתקדמות */
-        }
+            /* סגירת עיצוב storage-box */
+            .storage-box .storage-header { /* כותרת תיבת האחסון */
+                display: flex; /* סידור בשורה */
+                justify-content: space-between; /* ריווח בין הכותרת לאחוזים */
+                font-size: 12px; /* גודל גופן קטן */
+                font-weight: 600; /* הדגשה */
+                color: #5c5850; /* צבע טקסט */
+                margin-bottom: 8px; /* רווח תחתון */
+            }
         /* סגירת עיצוב storage-header */
-
-        .progress-track { /* הרקע האפור של פס נפח האחסון */
-            width: 100%; /* רוחב מלא */
+        .progress-bar-bg { /* רקע פס ההתקדמות של האחסון */
             height: 6px; /* גובה הפס */
             background-color: #e6e2d8; /* צבע רקע ניטרלי */
-            border-radius: 4px; /* פינות מעוגלות */
-            overflow: hidden; /* חיתוך המילוי הפנימי לפי הפינות */
-            margin-bottom: 6px; /* רווח מתחת לפס */
+            border-radius: 3px; /* פינות עגולות */
+            overflow: hidden; /* חיתוך חלק של הפס הפנימי */
+            margin-bottom: 8px; /* רווח תחתון */
         }
-        /* סגירת עיצוב progress-track */
-
-        .progress-fill { /* המילוי הזהוב המייצג אחסון בשימוש */
-            height: 100%; /* גובה מלא של הפס */
+        /* סגירת עיצוב progress-bar-bg */
+        .progress-bar-fill { /* הפס המלא המציג את אחוז הניצול */
+            height: 100%; /* גובה מלא */
             background: linear-gradient(90deg, #e3b02b, #c48a00); /* צבע זהב ממותג */
-            border-radius: 4px; /* פינות מעוגלות */
+            border-radius: 3px; /* פינות מעוגלות */
+            transition: width 0.3s ease; /* אנימציית גדילה חלקה של הפס */
         }
-        /* סגירת עיצוב progress-fill */
-
-        .storage-subtext { /* טקסט פירוט נפח האחסון */
+        /* סגירת עיצוב progress-bar-fill */
+        .storage-text { /* טקסט פירוט הנפח בשימוש */
             font-size: 11px; /* גופן קטן */
             color: #858075; /* צבע אפור רך */
         }
-        /* סגירת עיצוב storage-subtext */
-
-        .main-wrapper { /* מיכל ראשי המכיל את הסרגל העליון ואת אזור הקבצים */
-            flex: 1; /* תפיסת כל רוחב המסך הנותר */
+        /* סגירת עיצוב storage-text */
+        .main-content { /* אזור התוכן הראשי מצד ימין לסרגל */
+            flex: 1; /* מילוי שאר רוחב המסך */
             display: flex; /* סידור גמיש */
-            flex-direction: column; /* סידור אנכי */
-            min-width: 0; /* מניעת גלישת תוכן החוצה */
+            flex-direction: column; /* סידור מלמעלה למטה */
+            height: 100vh; /* גובה מסך מלא */
+            overflow: hidden; /* מניעת גלילה לא מבוקרת */
         }
-        /* סגירת עיצוב main-wrapper */
-
-        .top-header { /* סרגל עליון הכולל כפתור כיווץ, חיפוש ופרופיל */
-            height: 68px; /* גובה קבוע */
+        /* סגירת עיצוב main-content */
+        .top-bar { /* סרגל עליון לחיפוש ופרטי משתמש */
+            height: 64px; /* גובה קבוע */
             background-color: #ffffff; /* רקע לבן */
             border-bottom: 1px solid #ece8df; /* קו הפרדה תחתון */
-            display: flex; /* סידור בשורה */
-            align-items: center; /* יישור אנכי למרכז */
-            justify-content: space-between; /* פיזור האלמנטים לרוחב */
-            padding: 0 28px; /* ריווח פנימי מימין ומשמאל */
-            gap: 20px; /* רווח בין האלמנטים */
+            display: flex; /* פריסה בשורה */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: space-between; /* פיזור אלמנטים לצדדים */
+            padding: 0 24px; /* ריווח פנימי בצדדים */
+            flex-shrink: 0; /* מניעת כיווץ הסרגל */
         }
-        /* סגירת עיצוב top-header */
-
-        .header-left { /* צד שמאל של הסרגל העליון */
+        /* סגירת עיצוב top-bar */
+        .top-bar-left { /* החלק השמאלי בסרגל העליון הכולל כפתור וכותרת חיפוש */
             display: flex; /* סידור בשורה */
-            align-items: center; /* יישור אנכי */
-            gap: 16px; /* רווח */
-            flex: 1; /* התרחבות לרוחב הפנוי */
+            align-items: center; /* מרכוז אנכי */
+            gap: 16px; /* רווח בין כפתור התפריט לתיבת החיפוש */
+            flex: 1; /* הרחבה לתפיסת שטח פנוי */
+            max-width: 500px; /* הגבלת רוחב מקסימלי לחיפוש */
         }
-        /* סגירת עיצוב header-left */
-
-        .toggle-sidebar-btn { /* כפתור כיווץ והרחבת התפריט הצדדי */
+        /* סגירת עיצוב top-bar-left */
+        .btn-toggle-sidebar { /* כפתור המבורגר להרחבה וכיווץ הסרגל הצדדי */
             background: none; /* ללא רקע */
-            border: 1px solid #e6e2d8; /* מסגרת עדינה */
-            color: #5c5850; /* צבע אייקון */
-            width: 38px; /* רוחב הכפתור */
-            height: 38px; /* גובה הכפתור */
-            border-radius: 8px; /* פינות מעוגלות */
-            cursor: pointer; /* סמן יד */
-            display: flex; /* מרכוז האייקון */
-            align-items: center; /* מרכוז אנכי */
-            justify-content: center; /* מרכוז אופקי */
-            transition: background 0.15s; /* מעבר חלק */
-        }
-            /* סגירת עיצוב toggle-sidebar-btn */
-
-            .toggle-sidebar-btn:hover { /* מעבר עכבר על כפתור הכיווץ */
-                background-color: #fbf6e8; /* רקע זהבהב עדין */
-                color: #c48a00; /* צבע זהב */
-            }
-        /* סגירת עיצוב hover */
-
-        .search-bar { /* תיבת החיפוש הדינמית לקבצים */
-            display: flex; /* סידור האייקון והקלט בשורה */
-            align-items: center; /* יישור אנכי */
-            background-color: #f7f5f0; /* רקע שמנת בהיר */
-            border: 1px solid #e6e2d8; /* מסגרת עדינה */
-            border-radius: 10px; /* פינות מעוגלות */
-            padding: 9px 16px; /* ריווח פנימי */
-            width: 100%; /* רוחב מלא */
-            max-width: 460px; /* הגבלת רוחב מקסימלי */
-            gap: 10px; /* רווח בין האייקון לשדה */
-            transition: border-color 0.2s, box-shadow 0.2s; /* אנימציית פוקוס */
-        }
-            /* סגירת עיצוב search-bar */
-
-            .search-bar:focus-within { /* הדגשת שורת החיפוש בעת הקלדה */
-                background-color: #ffffff; /* רקע לבן */
-                border-color: #e3b02b; /* מסגרת זהב ממותגת */
-                box-shadow: 0 0 0 3px rgba(227, 176, 43, 0.15); /* הילה זהובה עדינה */
-            }
-            /* סגירת עיצוב focus-within */
-
-            .search-bar i { /* אייקון זכוכית המגדלת בחיפוש */
-                color: #9c9689; /* צבע אפור חם */
-            }
-            /* סגירת עיצוב האייקון */
-
-            .search-bar input { /* שדה הקלט של החיפוש */
-                border: none; /* ללא מסגרת */
-                background: transparent; /* רקע שקוף */
-                outline: none; /* ביטול מסגרת דפדפן */
-                width: 100%; /* רוחב מלא */
-                font-size: 14px; /* גודל גופן */
-                color: #3d3b36; /* צבע טקסט */
-            }
-        /* סגירת עיצוב input */
-
-        .header-right { /* צד ימין של הסרגל העליון (פרופיל ויציאה) */
-            display: flex; /* סידור בשורה */
-            align-items: center; /* יישור אנכי */
-            gap: 16px; /* רווח בין האלמנטים */
-        }
-        /* סגירת עיצוב header-right */
-
-        .user-pill { /* תגית המשתמש המחובר */
-            display: flex; /* סידור בשורה */
-            align-items: center; /* יישור אנכי */
-            gap: 10px; /* רווח */
-            background-color: #fbf6e8; /* רקע זהב בהיר */
-            border: 1px solid #f0e2b6; /* מסגרת זהובה עדינה */
-            padding: 6px 14px 6px 8px; /* ריווח פנימי */
-            border-radius: 20px; /* צורת גלולה עגולה */
-            font-size: 13px; /* גודל גופן */
-            font-weight: 600; /* מודגש */
-            color: #5c5850; /* צבע טקסט */
-        }
-        /* סגירת עיצוב user-pill */
-
-        .user-avatar { /* עיגול האווטאר של המשתמש */
-            width: 28px; /* רוחב */
-            height: 28px; /* גובה */
-            border-radius: 50%; /* עיגול מלא */
-            background-color: #e3b02b; /* צבע זהב ממותג */
-            color: #ffffff; /* אות לבנה */
-            display: flex; /* מרכוז */
-            align-items: center; /* מרכוז אנכי */
-            justify-content: center; /* מרכוז אופקי */
-            font-size: 12px; /* גודל גופן */
-            font-weight: 700; /* מודגש */
-        }
-        /* סגירת עיצוב user-avatar */
-
-        .logout-link { /* כפתור התנתקות חזרה למסך ה-Login */
-            color: #858075; /* צבע אפור */
-            text-decoration: none; /* ביטול קו תחתון */
-            font-size: 13px; /* גודל גופן */
-            font-weight: 600; /* מודגש */
-            display: flex; /* סידור האייקון והטקסט */
-            align-items: center; /* יישור אנכי */
-            gap: 6px; /* רווח */
-            padding: 7px 12px; /* ריווח פנימי */
-            border-radius: 8px; /* פינות מעוגלות */
-            transition: background 0.15s, color 0.15s; /* מעבר צבע חלק */
-        }
-            /* סגירת עיצוב logout-link */
-
-            .logout-link:hover { /* מעבר עכבר על כפתור ההתנתקות */
-                background-color: #fee2e2; /* רקע אדמדם עדין */
-                color: #b91c1c; /* טקסט אדום */
-            }
-        /* סגירת עיצוב hover */
-
-        .content-body { /* מיכל המחלק את האזור המרכזי לתוכן ולפאנל פרטים נשלף */
-            flex: 1; /* מילוי כל הגובה הפנוי */
-            display: flex; /* חלוקה אופקית */
-            overflow: hidden; /* מניעת גלילה חיצונית */
-        }
-        /* סגירת עיצוב content-body */
-
-        .files-workspace { /* אזור העבודה הראשי של הקבצים */
-            flex: 1; /* תפיסת כל הרוחב הפנוי */
-            padding: 28px 32px; /* ריווח פנימי */
-            overflow-y: auto; /* גלילה אנכית עצמאית לקבצים */
-            display: flex; /* סידור גמיש */
-            flex-direction: column; /* סידור אנכי */
-        }
-        /* סגירת עיצוב files-workspace */
-
-        .workspace-toolbar { /* סרגל כותרת וכפתורי החלפת תצוגה */
-            display: flex; /* סידור בשורה */
-            align-items: center; /* יישור אנכי */
-            justify-content: space-between; /* הצמדת הכותרת לשמאל והפקדים לימין */
-            margin-bottom: 24px; /* רווח מתחת לסרגל */
-        }
-        /* סגירת עיצוב workspace-toolbar */
-
-        .section-heading { /* כותרת הקטגוריה הנוכחית */
-            font-size: 22px; /* גודל גופן */
-            font-weight: 700; /* מודגש */
-            color: #3d3b36; /* צבע כהה */
-        }
-        /* סגירת עיצוב section-heading */
-
-        .view-controls { /* מיכל כפתורי החלפת תצוגה */
-            display: flex; /* סידור בשורה */
-            align-items: center; /* יישור אנכי */
-            gap: 8px; /* רווח בין הכפתורים */
-            background-color: #ffffff; /* רקע לבן */
-            border: 1px solid #e6e2d8; /* מסגרת עדינה */
-            padding: 4px; /* ריווח פנימי */
-            border-radius: 8px; /* פינות מעוגלות */
-        }
-        /* סגירת עיצוב view-controls */
-
-        .view-btn { /* כפתור בודד להחלפת תצוגה */
-            background: none; /* רקע שקוף */
-            border: none; /* ללא מסגרת */
-            padding: 6px 10px; /* ריווח פנימי */
+            border: 1px solid #ece8df; /* מסגרת דקה */
             border-radius: 6px; /* פינות מעוגלות */
-            color: #858075; /* צבע אפור */
-            cursor: pointer; /* סמן יד */
-            font-size: 14px; /* גודל אייקון */
-            transition: background 0.15s, color 0.15s; /* מעבר צבע */
+            width: 34px; /* רוחב הכפתור */
+            height: 34px; /* גובה הכפתור */
+            display: flex; /* סידור גמיש */
+            align-items: center; /* מרכוז אייקון */
+            justify-content: center; /* מרכוז אופקי */
+            cursor: pointer; /* סמן לחיץ */
+            color: #5c5850; /* צבע האייקון */
+            transition: background 0.15s; /* מעבר רקע חלק */
         }
-            /* סגירת עיצוב view-btn */
-
-            .view-btn.active { /* עיצוב כפתור התצוגה הפעילה כרגע */
-                background-color: #fdf3d7; /* רקע זהב בהיר */
+            /* סגירת עיצוב btn-toggle-sidebar */
+            .btn-toggle-sidebar:hover { /* מעבר עכבר על כפתור התפריט */
+                background-color: #fbf6e8; /* רקע זהוב בהיר */
                 color: #c48a00; /* צבע זהב כהה */
             }
-        /* סגירת עיצוב active */
-
-        .empty-state { /* עיצוב הודעת המצב הריק כשאין עדיין קבצים */
-            flex: 1; /* מילוי המרחב הפנוי במרכז המסך */
-            display: flex; /* מרכוז התוכן */
-            flex-direction: column; /* סידור אנכי */
-            align-items: center; /* מרכוז אופקי */
-            justify-content: center; /* מרכוז אנכי */
-            text-align: center; /* יישור הטקסט למרכז */
-            padding: 40px; /* ריווח פנימי */
-            border: 2px dashed #e6e0cf; /* מסגרת מקווקוות עדינה בגוון זהוב-שמנת */
-            border-radius: 16px; /* פינות מעוגלות */
+        /* סגירת עיצוב hover */
+        .search-box { /* תיבת חיפוש קבצים */
+            display: flex; /* סידור פנימי בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 10px; /* רווח בין אייקון זכוכית מגדלת לשדה */
+            background-color: #faf9f6; /* רקע שמנת עדין */
+            border: 1px solid #ece8df; /* מסגרת עדינה */
+            border-radius: 8px; /* פינות מעוגלות */
+            padding: 8px 14px; /* ריווח פנימי */
+            flex: 1; /* מילוי הרוחב הפנוי */
+        }
+            /* סגירת עיצוב search-box */
+            .search-box i { /* אייקון החיפוש בתוך התיבה */
+                color: #9c978b; /* צבע אפור עדין */
+                font-size: 14px; /* גודל האייקון */
+            }
+            /* סגירת עיצוב search-box i */
+            .search-box input { /* שדה קלט הטקסט של החיפוש */
+                border: none; /* ללא מסגרת פנימית */
+                outline: none; /* ללא קו הדגשה בעת פוקוס */
+                background: transparent; /* רקע שקוף */
+                font-size: 13px; /* גודל גופן */
+                color: #3d3b36; /* צבע טקסט */
+                width: 100%; /* רוחב מלא בתוך התיבה */
+            }
+        /* סגירת עיצוב search-box input */
+        .top-bar-right { /* החלק הימני של הסרגל העליון לפרופיל והתנתקות */
+            display: flex; /* סידור בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 14px; /* רווח בין האלמנטים */
+        }
+        /* סגירת עיצוב top-bar-right */
+        .user-profile-badge { /* תגית פרטי המשתמש המחובר */
+            display: flex; /* סידור האווטאר והשם בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 10px; /* רווח פנימי */
+            background-color: #faf8f2; /* רקע בהיר */
+            border: 1px solid #ece6d5; /* מסגרת דקה */
+            padding: 5px 12px 5px 6px; /* ריווח פנימי */
+            border-radius: 20px; /* צורה מעוגלת של קפסולה */
+        }
+        /* סגירת עיצוב user-profile-badge */
+        .user-avatar-circle { /* עיגול ראשי התיבות של המשתמש */
+            width: 28px; /* רוחב העיגול */
+            height: 28px; /* גובה העיגול */
+            border-radius: 50%; /* הפיכה לעיגול מושלם */
+            background: linear-gradient(135deg, #e3b02b, #c48a00); /* גוון זהב ממותג */
+            color: #ffffff; /* טקסט לבן */
+            font-size: 11px; /* גודל אותיות */
+            font-weight: 700; /* הדגשה של האותיות */
+            display: flex; /* סידור גמיש */
+            align-items: center; /* מרכוז אנכי של הטקסט */
+            justify-content: center; /* מרכוז אופקי של הטקסט */
+        }
+        /* סגירת עיצוב user-avatar-circle */
+        .user-email-text { /* כתובת האימייל של המשתמש */
+            font-size: 12px; /* גודל גופן קטן */
+            font-weight: 600; /* הדגשת הכתובת */
+            color: #4a463d; /* צבע טקסט כהה וקריא */
+        }
+        /* סגירת עיצוב user-email-text */
+        .btn-logout { /* כפתור התנתקות מהמערכת */
+            display: flex; /* סידור בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 6px; /* רווח בין האייקון לטקסט */
+            color: #858075; /* צבע אפור רגוע */
+            text-decoration: none; /* ביטול קו תחתון של קישור */
+            font-size: 13px; /* גודל גופן */
+            font-weight: 500; /* עובי גופן בינוני */
+            padding: 6px 10px; /* ריווח לחיצה */
+            border-radius: 6px; /* פינות מעוגלות */
+            transition: color 0.15s, background 0.15s; /* מעבר צבע חלק */
+        }
+            /* סגירת עיצוב btn-logout */
+            .btn-logout:hover { /* מעבר עכבר על כפתור ההתנתקות */
+                color: #b91c1c; /* שינוי לאדום עדין בעת יציאה */
+                background-color: #fee2e2; /* רקע אדמדם בהיר */
+            }
+        /* סגירת עיצוב hover */
+        .content-scrollable { /* אזור הגלילה הראשי המכיל את הקבצים */
+            flex: 1; /* מילוי כל השטח הנותר אנכית */
+            overflow-y: auto; /* הוספת פס גלילה אנכי לפי צורך */
+            padding: 24px; /* ריווח פנימי לכל התוכן */
+        }
+        /* סגירת עיצוב content-scrollable */
+        .section-header { /* כותרת אזור הקבצים וכפתורי תצוגה */
+            display: flex; /* סידור בשורה */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: space-between; /* ריווח בין הכותרת לכפתורים */
+            margin-bottom: 20px; /* רווח תחתון לפני הגריד */
+        }
+        /* סגירת עיצוב section-header */
+        .section-title { /* כותרת הקטגוריה המוצגת */
+            font-size: 18px; /* גודל גופן בולט */
+            font-weight: 700; /* טקסט מודגש */
+            color: #33312b; /* צבע טקסט כהה */
+        }
+        /* סגירת עיצוב section-title */
+        .view-controls { /* קבוצת כפתורים למעבר בין תצוגת רשת לרשימה */
+            display: flex; /* סידור הכפתורים בשורה */
+            gap: 6px; /* רווח בין הכפתורים */
+        }
+        /* סגירת עיצוב view-controls */
+        .view-btn { /* עיצוב כפתור בחירת מצב תצוגה */
+            background: #ffffff; /* רקע לבן */
+            border: 1px solid #ece8df; /* מסגרת דקה */
+            border-radius: 6px; /* פינות מעוגלות */
+            width: 32px; /* רוחב קבוע */
+            height: 32px; /* גובה קבוע */
+            display: flex; /* סידור גמיש */
+            align-items: center; /* מרכוז אייקון אנכי */
+            justify-content: center; /* מרכוז אייקון אופקי */
+            cursor: pointer; /* סמן לחיץ */
+            color: #858075; /* צבע אייקון ניטרלי */
+            transition: all 0.15s; /* מעבר חלק במעבר עכבר */
+        }
+            /* סגירת עיצוב view-btn */
+            .view-btn.active { /* כפתור תצוגה פעיל שנבחר כעת */
+                background-color: #fdf3d7; /* רקע זהב בהיר */
+                border-color: #e3b02b; /* מסגרת זהובה */
+                color: #c48a00; /* אייקון זהב כהה */
+            }
+        /* סגירת עיצוב view-btn.active */
+        .empty-state { /* מצב תצוגה כאשר אין עדיין קבצים במערכת */
             background-color: #ffffff; /* רקע לבן נקי */
+            border: 2px dashed #ece6d5; /* מסגרת מקווקוות בגוון שמנת-זהב */
+            border-radius: 14px; /* פינות מעוגלות של התיבה */
+            padding: 60px 20px; /* ריווח פנימי גדול */
+            text-align: center; /* מרכוז כל הטקסטים והאלמנטים */
+            display: flex; /* שימוש ב-Flexbox */
+            flex-direction: column; /* סידור האלמנטים מלמעלה למטה */
+            align-items: center; /* מרכוז אופקי של התוכן */
+            justify-content: center; /* מרכוז אנכי של התוכן */
+            margin-top: 10px; /* רווח עליון */
         }
         /* סגירת עיצוב empty-state */
-
-        .empty-icon-circle { /* עיגול רקע לאייקון במצב ריק */
-            width: 80px; /* רוחב */
-            height: 80px; /* גובה */
-            border-radius: 50%; /* עיגול מלא */
-            background-color: #fdf3d7; /* רקע זהב בהיר */
-            color: #e3b02b; /* צבע זהב ממותג */
-            display: flex; /* מרכוז */
+        .empty-state-icon-circle { /* עיגול מעוצב מאחורי אייקון התיקייה הריקה */
+            width: 72px; /* רוחב העיגול */
+            height: 72px; /* גובה העיגול */
+            border-radius: 50%; /* יצירת עיגול */
+            background-color: #fbf5e6; /* צבע רקע צהוב פסטלי עדין */
+            display: flex; /* סידור גמיש */
             align-items: center; /* מרכוז אנכי */
             justify-content: center; /* מרכוז אופקי */
-            font-size: 34px; /* גודל האייקון */
-            margin-bottom: 18px; /* רווח מתחת לעיגול */
+            margin-bottom: 18px; /* רווח תחתון */
         }
-        /* סגירת עיצוב empty-icon-circle */
-
-        .empty-state h3 { /* כותרת המצב הריק */
-            font-size: 20px; /* גודל גופן */
-            font-weight: 700; /* מודגש */
-            color: #3d3b36; /* צבע כהה */
+            /* סגירת עיצוב empty-state-icon-circle */
+            .empty-state-icon-circle i { /* אייקון התיקייה בתוך העיגול */
+                font-size: 32px; /* גודל האייקון */
+                color: #e3b02b; /* צבע זהב חם */
+            }
+        /* סגירת עיצוב empty-state-icon-circle i */
+        .empty-state-title { /* כותרת ראשית למצב ריק */
+            font-size: 18px; /* גודל גופן */
+            font-weight: 700; /* הדגשת הטקסט */
+            color: #33312b; /* צבע טקסט כהה */
             margin-bottom: 8px; /* רווח מתחת לכותרת */
         }
-        /* סגירת עיצוב h3 */
-
-        .empty-state p { /* טקסט הסבר במצב ריק */
+        /* סגירת עיצוב empty-state-title */
+        .empty-state-subtitle { /* תת כותרת עם הסבר למשתמש */
+            font-size: 13px; /* גודל גופן קטן */
+            color: #858075; /* צבע אפור עדין */
+            max-width: 380px; /* הגבלת רוחב לשבירת שורות יפה */
+            line-height: 1.5; /* מרווח בין שורות לקריאות */
+            margin-bottom: 24px; /* רווח לפני כפתור הפעולה */
+        }
+        /* סגירת עיצוב empty-state-subtitle */
+        .btn-empty-upload { /* כפתור העלאה מהיר בתוך המצב הריק */
+            background: linear-gradient(135deg, #e3b02b 0%, #c48a00 100%); /* מעבר צבעים זהב */
+            color: #ffffff; /* טקסט לבן */
+            border: none; /* ללא מסגרת */
+            border-radius: 8px; /* פינות מעוגלות */
+            padding: 10px 20px; /* ריווח פנימי */
             font-size: 14px; /* גודל גופן */
-            color: #858075; /* צבע אפור */
-            max-width: 360px; /* הגבלת רוחב */
-            margin-bottom: 22px; /* רווח לפני כפתור ההעלאה */
-            line-height: 1.5; /* מרווח שורות */
-        }
-        /* סגירת עיצוב p */
-
-        .files-grid { /* מיכל הקבצים בתצוגת כרטיסיות */
-            display: grid; /* פריסת רשת */
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* כרטיסיות רספונסיביות */
-            gap: 18px; /* רווח בין כרטיס לכרטיס */
-        }
-            /* סגירת עיצוב files-grid */
-
-            .files-grid.list-mode { /* שינוי דינמי לתצוגת רשימה בלחיצה */
-                display: flex; /* מעבר מ-Grid ל-Flexbox */
-                flex-direction: column; /* סידור בשורות */
-                gap: 10px; /* רווח בין שורות */
-            }
-        /* סגירת עיצוב list-mode */
-
-        .file-card { /* עיצוב כרטיסיית קובץ */
-            background-color: #ffffff; /* רקע לבן */
-            border: 1px solid #ece8df; /* מסגרת עדינה */
-            border-radius: 12px; /* פינות מעוגלות */
-            padding: 18px; /* ריווח פנימי */
-            cursor: pointer; /* סמן יד */
-            transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s; /* מעברים חלקים */
-            display: flex; /* סידור גמיש */
-            flex-direction: column; /* סידור אנכי בכרטיסייה */
-            justify-content: space-between; /* פיזור התוכן */
-        }
-        /* סגירת עיצוב file-card */
-
-        .files-grid.list-mode .file-card { /* התאמת עיצוב הכרטיס במצב רשימה */
-            flex-direction: row; /* סידור אופקי */
-            align-items: center; /* יישור למרכז */
-            padding: 12px 18px; /* ריווח מצומצם */
-        }
-        /* סגירת עיצוב כרטיס במצב רשימה */
-
-        .file-card:hover { /* אפקט מעבר עכבר על קובץ */
-            border-color: #e3b02b; /* הדגשת המסגרת בזהב */
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05); /* הצללה רכה */
-            transform: translateY(-2px); /* הרמה קלה */
-        }
-        /* סגירת עיצוב hover */
-
-        .file-card.selected { /* עיצוב הקובץ שנבחר כרגע */
-            border-color: #c48a00; /* מסגרת זהב כהה */
-            background-color: #fffdf7; /* רקע זהבהב עדין */
-        }
-        /* סגירת עיצוב selected */
-
-        .file-card-top { /* חלק עליון של כרטיסיית הקובץ */
+            font-weight: 600; /* הדגשת הטקסט */
+            cursor: pointer; /* סמן לחיץ */
             display: flex; /* סידור בשורה */
-            justify-content: space-between; /* הצמדה לקצוות */
-            align-items: flex-start; /* יישור לחלק העליון */
-            margin-bottom: 14px; /* רווח מתחת לאייקון */
+            align-items: center; /* מרכוז אנכי */
+            gap: 8px; /* רווח בין האייקון לטקסט */
+            box-shadow: 0 4px 12px rgba(227, 176, 43, 0.3); /* הצללה עדינה */
+            transition: transform 0.15s, box-shadow 0.2s; /* אנימציה בעת לחיצה ומעבר עכבר */
+        }
+            /* סגירת עיצוב btn-empty-upload */
+            .btn-empty-upload:hover { /* מעבר עכבר על כפתור ההעלאה במצב ריק */
+                transform: translateY(-1px); /* הרמה קלה למעלה */
+                box-shadow: 0 6px 16px rgba(227, 176, 43, 0.4); /* חיזוק ההצללה */
+            }
+        /* סגירת עיצוב hover */
+        .files-grid { /* פריסת הקבצים ברשת כרטיסיות (Grid View) */
+            display: grid; /* הפעלת רשת CSS Grid */
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); /* יצירת עמודות רספונסיביות אוטומטיות */
+            gap: 16px; /* רווחים בין כרטיסיית קובץ אחת לשנייה */
+        }
+        /* סגירת עיצוב files-grid */
+        .file-card { /* עיצוב כרטיסיית קובץ בודדת */
+            background-color: #ffffff; /* רקע לבן נקי */
+            border: 1px solid #ece8df; /* מסגרת עדינה בגוון חם */
+            border-radius: 12px; /* פינות מעוגלות */
+            padding: 14px; /* ריווח פנימי */
+            display: flex; /* סידור גמיש */
+            flex-direction: column; /* סידור פנימי מלמעלה למטה */
+            position: relative; /* מיקום יחסי למיקום כפתורי פעולה עליונים */
+            cursor: pointer; /* סמן לחיץ */
+            transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; /* מעבר חלק באנימציה */
+        }
+            /* סגירת עיצוב file-card */
+            .file-card:hover { /* מעבר עכבר על כרטיסיית קובץ */
+                transform: translateY(-2px); /* הרמה קלה */
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05); /* הצללה עדינה */
+                border-color: #e3b02b; /* הדגשת המסגרת בזהב */
+            }
+            /* סגירת עיצוב hover */
+            .file-card.selected { /* כרטיסייה שנבחרה כרגע להצגת פרטים */
+                border-color: #c48a00; /* מסגרת זהב בולטת */
+                background-color: #fcf9f2; /* רקע שמנת מודגש */
+            }
+        /* סגירת עיצוב selected */
+        .file-card-top { /* החלק העליון בכרטיסייה הכולל אייקון וכפתור מועדף */
+            display: flex; /* סידור בשורה */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: space-between; /* אייקון בשמאל וכוכב בימין */
+            margin-bottom: 14px; /* רווח תחתון */
         }
         /* סגירת עיצוב file-card-top */
-
-        .files-grid.list-mode .file-card-top { /* התאמה במצב רשימה */
-            margin-bottom: 0; /* ביטול רווח תחתון */
-            margin-right: 16px; /* רווח מימין לאייקון */
-            align-items: center; /* יישור למרכז */
-        }
-        /* סגירת התאמה במצב רשימה */
-
-        .file-type-icon { /* אייקון סוג הקובץ */
-            font-size: 32px; /* גודל אייקון */
-            color: #e3b02b; /* צבע זהב ממותג */
-        }
-        /* סגירת עיצוב file-type-icon */
-
-        .star-btn { /* כפתור סימון מועדף בכוכב */
-            background: none; /* ללא רקע */
-            border: none; /* ללא מסגרת */
-            color: #cbd5e1; /* צבע אפור כברירת מחדל */
-            cursor: pointer; /* סמן יד */
-            font-size: 16px; /* גודל כוכב */
-            transition: color 0.15s; /* מעבר צבע */
-        }
-            /* סגירת עיצוב star-btn */
-
-            .star-btn.starred { /* צבע הכוכב כשהקובץ מסומן כמועדף */
-                color: #e3b02b; /* צבע זהב ממותג */
-            }
-        /* סגירת עיצוב starred */
-
-        .file-name { /* שם הקובץ */
-            font-size: 15px; /* גודל גופן */
-            font-weight: 600; /* מודגש */
-            color: #3d3b36; /* צבע כהה */
-            margin-bottom: 6px; /* רווח מתחת לשם */
-            white-space: nowrap; /* מניעת שבירת שורה */
-            overflow: hidden; /* הסתרת טקסט ארוך */
-            text-overflow: ellipsis; /* הוספת שלוש נקודות (...) */
-        }
-        /* סגירת עיצוב file-name */
-
-        .files-grid.list-mode .file-name { /* התאמת שם הקובץ במצב רשימה */
-            margin-bottom: 0; /* ביטול רווח תחתון */
-            flex: 1; /* תפיסת הרוחב הפנוי */
-        }
-        /* סגירת התאמה במצב רשימה */
-
-        .file-meta { /* פרטי הקובץ */
-            font-size: 12px; /* גופן קטן */
-            color: #858075; /* צבע אפור */
-            display: flex; /* סידור בשורה */
-            justify-content: space-between; /* הצמדה לקצוות */
-        }
-        /* סגירת עיצוב file-meta */
-
-        .files-grid.list-mode .file-meta { /* התאמת פרטי הקובץ במצב רשימה */
-            gap: 24px; /* רווח קבוע */
-            margin-left: 20px; /* רווח משם הקובץ */
-        }
-        /* סגירת התאמה במצב רשימה */
-
-        .details-panel { /* עיצוב פאנל הצד הנפתח בלחיצה על קובץ */
-            width: 0; /* סגור כברירת מחדל */
-            background-color: #ffffff; /* רקע לבן */
-            border-left: 1px solid transparent; /* מסגרת שקופה כשהוא סגור */
-            overflow: hidden; /* הסתרת התוכן כשהפאנל סגור */
-            transition: width 0.25s ease, padding 0.25s ease; /* אנימציית פתיחה וסגירה */
+        .file-icon-large { /* אייקון סוג הקובץ הגדול */
+            width: 42px; /* רוחב קבוע */
+            height: 42px; /* גובה קבוע */
+            border-radius: 8px; /* פינות עגולות */
+            background-color: #faf8f2; /* רקע שמנת עדין */
             display: flex; /* סידור גמיש */
-            flex-direction: column; /* סידור אנכי */
-            flex-shrink: 0; /* מניעת כיווץ */
-        }
-            /* סגירת עיצוב details-panel */
-
-            .details-panel.open { /* עיצוב הפאנל כשהוא פתוח */
-                width: 320px; /* רוחב 320 פיקסלים */
-                padding: 24px; /* ריווח פנימי */
-                border-left-color: #ece8df; /* הצגת קו ההפרדה */
-            }
-        /* סגירת עיצוב details-panel.open */
-
-        .panel-header { /* כותרת פאנל הפרטים */
-            display: flex; /* סידור בשורה */
-            justify-content: space-between; /* הצמדה לקצוות */
-            align-items: center; /* יישור אנכי */
-            padding-bottom: 16px; /* ריווח תחתון */
-            border-bottom: 1px solid #ece8df; /* קו הפרדה */
-            margin-bottom: 20px; /* רווח מתחת לכותרת */
-        }
-        /* סגירת עיצוב panel-header */
-
-        .close-panel-btn { /* כפתור X לסגירת פאנל הפרטים */
-            background: none; /* ללא רקע */
-            border: none; /* ללא מסגרת */
-            font-size: 18px; /* גודל האיקס */
-            color: #858075; /* צבע אפור */
-            cursor: pointer; /* סמן יד */
-        }
-        /* סגירת עיצוב close-panel-btn */
-
-        .panel-preview { /* תצוגה גדולה של אייקון הקובץ בפאנל */
-            background-color: #fbf6e8; /* רקע זהבהב עדין */
-            border-radius: 12px; /* פינות מעוגלות */
-            padding: 30px; /* ריווח פנימי */
-            text-align: center; /* מרכוז האייקון */
-            margin-bottom: 20px; /* רווח תחתון */
-        }
-            /* סגירת עיצוב panel-preview */
-
-            .panel-preview i { /* האייקון הגדול בתצוגה המקדימה */
-                font-size: 54px; /* גודל גדול */
-                color: #e3b02b; /* צבע זהב ממותג */
-            }
-        /* סגירת עיצוב האייקון */
-
-        .panel-info-list { /* רשימת מאפייני הקובץ */
-            display: flex; /* סידור גמיש */
-            flex-direction: column; /* שורות זו מתחת לזו */
-            gap: 12px; /* רווח בין שורה לשורה */
-            font-size: 13px; /* גודל גופן */
-            margin-bottom: 24px; /* רווח לפני כפתורי הפעולה */
-        }
-        /* סגירת עיצוב panel-info-list */
-
-        .info-row { /* שורת מאפיין בודדת בפאנל */
-            display: flex; /* סידור בשורה */
-            justify-content: space-between; /* שם המאפיין בשמאל והערך בימין */
-        }
-        /* סגירת עיצוב info-row */
-
-        .info-label { /* תווית המאפיין */
-            color: #858075; /* צבע אפור */
-        }
-        /* סגירת עיצוב info-label */
-
-        .info-value { /* ערך המאפיין */
-            font-weight: 600; /* מודגש */
-            color: #3d3b36; /* צבע כהה */
-        }
-        /* סגירת עיצוב info-value */
-
-        .panel-action-btn { /* עיצוב כפתור פעולה בפאנל */
-            width: 100%; /* רוחב מלא */
-            padding: 11px; /* ריווח פנימי */
-            border-radius: 8px; /* פינות מעוגלות */
-            font-size: 14px; /* גודל גופן */
-            font-weight: 600; /* מודגש */
-            cursor: pointer; /* סמן יד */
-            display: flex; /* מרכוז */
             align-items: center; /* מרכוז אנכי */
             justify-content: center; /* מרכוז אופקי */
-            gap: 8px; /* רווח */
-            text-decoration: none; /* ביטול קו תחתון לקישורים */
-            margin-bottom: 10px; /* רווח בין הכפתורים */
-            border: none; /* ללא מסגרת */
+            font-size: 20px; /* גודל האייקון */
+            color: #c48a00; /* צבע זהב */
         }
-        /* סגירת עיצוב panel-action-btn */
-
-        .btn-gold { /* כפתור זהוב ראשי בפאנל */
-            background-color: #e3b02b; /* צבע זהב */
+        /* סגירת עיצוב file-icon-large */
+        .btn-star { /* כפתור סימון קובץ מועדף (כוכב) */
+            background: none; /* ללא רקע */
+            border: none; /* ללא מסגרת */
+            color: #c7c2b6; /* צבע אפור כבוי כברירת מחדל */
+            font-size: 15px; /* גודל האייקון */
+            cursor: pointer; /* סמן לחיץ */
+            padding: 4px; /* ריווח לחיצה */
+            transition: color 0.15s, transform 0.15s; /* מעבר אנימציה חלק */
+        }
+            /* סגירת עיצוב btn-star */
+            .btn-star:hover { /* מעבר עכבר על כוכב */
+                transform: scale(1.15); /* הגדלה קלה */
+                color: #e3b02b; /* שינוי לזהב */
+            }
+            /* סגירת עיצוב hover לכוכב */
+            .btn-star.active { /* כוכב פעיל לקובץ מועדף */
+                color: #e3b02b; /* צבע זהב מלא */
+            }
+        /* סגירת עיצוב כוכב פעיל */
+        .file-name { /* שם הקובץ בכרטיסייה */
+            font-size: 13px; /* גודל גופן */
+            font-weight: 600; /* טקסט מודגש */
+            color: #33312b; /* צבע טקסט כהה */
+            white-space: nowrap; /* מניעת שבירת שורה */
+            overflow: hidden; /* הסתרת טקסט חורג */
+            text-overflow: ellipsis; /* הוספת 3 נקודות (...) לשמות ארוכים */
+            margin-bottom: 6px; /* רווח תחתון */
+        }
+        /* סגירת עיצוב file-name */
+        .file-meta { /* שורת נתונים נוספים (גודל קובץ ותאריך) */
+            display: flex; /* סידור בשורה */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: space-between; /* פיזור לצדדים */
+            font-size: 11px; /* גודל גופן קטן */
+            color: #858075; /* צבע אפור רך */
+            margin-top: auto; /* הצמדה לחלק התחתון של הכרטיסייה */
+        }
+        /* סגירת עיצוב file-meta */
+        .files-list { /* עיצוב חלופי של הקבצים כרשימה (List View) */
+            display: flex; /* סידור ברשימה */
+            flex-direction: column; /* שורות זו מתחת לזו */
+            gap: 8px; /* רווח בין שורות */
+        }
+            /* סגירת עיצוב files-list */
+            .files-list .file-card { /* התאמת כרטיסיית הקובץ לשורת רשימה */
+                flex-direction: row; /* סידור כל התוכן בשורה אופקית */
+                align-items: center; /* מרכוז אנכי */
+                justify-content: space-between; /* פיזור האלמנטים על כל הרוחב */
+                padding: 10px 16px; /* ריווח פנימי מותאם לרשימה */
+            }
+            /* סגירת עיצוב file-card ברשימה */
+            .files-list .file-card-top { /* התאמת החלק העליון לשורת הרשימה */
+                margin-bottom: 0; /* ביטול רווח תחתון */
+                gap: 12px; /* רווח בין האייקון לכוכב */
+            }
+            /* סגירת עיצוב file-card-top ברשימה */
+            .files-list .file-name { /* התאמת שם הקובץ ברשימה */
+                margin-bottom: 0; /* ביטול רווח תחתון */
+                flex: 1; /* מילוי הרווח במרכז */
+                padding: 0 16px; /* ריווח צדדי */
+            }
+            /* סגירת עיצוב file-name ברשימה */
+            .files-list .file-meta { /* התאמת המטא דאטה ברשימה */
+                margin-top: 0; /* ביטול הצמדה למטה */
+                gap: 20px; /* רווח בין גודל הקובץ לתאריך */
+            }
+        /* סגירת עיצוב file-meta ברשימה */
+        .details-panel { /* פאנל צדדי מורחב לפרטי קובץ שנבחר */
+            width: 300px; /* רוחב הפאנל הצדדי */
+            background-color: #ffffff; /* רקע לבן */
+            border-left: 1px solid #ece8df; /* קו הפרדה משמאל */
+            display: none; /* מוסתר כברירת מחדל עד שנבחר קובץ */
+            flex-direction: column; /* סידור פנימי מלמעלה למטה */
+            padding: 24px 20px; /* ריווח פנימי */
+            flex-shrink: 0; /* מניעת התכווצות */
+        }
+            /* סגירת עיצוב details-panel */
+            .details-panel.open { /* הצגת הפאנל כשיש קובץ פעיל */
+                display: flex; /* הצגת הפאנל במצב גמיש */
+            }
+        /* סגירת עיצוב details-panel.open */
+        .details-header { /* כותרת פאנל הפרטים וכפתור סגירה */
+            display: flex; /* סידור בשורה */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: space-between; /* פיזור לצדדים */
+            margin-bottom: 20px; /* רווח תחתון */
+        }
+        /* סגירת עיצוב details-header */
+        .details-header-title { /* טקסט כותרת פאנל הפרטים */
+            font-size: 15px; /* גודל גופן */
+            font-weight: 700; /* הדגשה */
+            color: #33312b; /* צבע טקסט */
+        }
+        /* סגירת עיצוב details-header-title */
+        .btn-close-details { /* כפתור סגירת פאנל הפרטים (X) */
+            background: none; /* ללא רקע */
+            border: none; /* ללא מסגרת */
+            color: #858075; /* צבע אפור */
+            font-size: 16px; /* גודל האייקון */
+            cursor: pointer; /* סמן לחיץ */
+        }
+        /* סגירת עיצוב btn-close-details */
+        .details-preview-box { /* תיבת תצוגה מקדימה של האייקון בפאנל הפרטים */
+            height: 120px; /* גובה התיבה */
+            background-color: #faf8f2; /* רקע שמנת חם */
+            border: 1px solid #ece6d5; /* מסגרת דקה */
+            border-radius: 10px; /* פינות מעוגלות */
+            display: flex; /* סידור גמיש */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: center; /* מרכוז אופקי */
+            margin-bottom: 20px; /* רווח תחתון */
+        }
+            /* סגירת עיצוב details-preview-box */
+            .details-preview-box i { /* אייקון הקובץ בתוך התצוגה המקדימה */
+                font-size: 48px; /* גודל אייקון גדול במיוחד */
+                color: #c48a00; /* צבע זהב */
+            }
+        /* סגירת עיצוב details-preview-box i */
+        .details-item { /* שורת מידע בודדת בפאנל הפרטים (למשל גודל או תאריך) */
+            margin-bottom: 14px; /* רווח תחתון */
+        }
+        /* סגירת עיצוב details-item */
+        .details-label { /* תווית שורת המידע */
+            font-size: 11px; /* גודל גופן קטן */
+            font-weight: 600; /* טקסט מודגש */
+            color: #858075; /* צבע אפור */
+            text-transform: uppercase; /* הפיכת אותיות לגדולות */
+            margin-bottom: 4px; /* רווח קטן מתחת לתווית */
+        }
+        /* סגירת עיצוב details-label */
+        .details-value { /* ערך שורת המידע */
+            font-size: 13px; /* גודל גופן */
+            color: #33312b; /* צבע טקסט כהה */
+            word-break: break-all; /* שבירת מילים ארוכות כדי שלא יחרגו מהמסך */
+        }
+        /* סגירת עיצוב details-value */
+        .details-actions { /* אזור כפתורי הפעולה בתחתית פאנל הפרטים */
+            margin-top: auto; /* הצמדה לחלק התחתון של הפאנל */
+            display: flex; /* סידור הכפתורים */
+            flex-direction: column; /* כפתורים זה מתחת לזה */
+            gap: 10px; /* רווח בין כפתור לכפתור */
+        }
+        /* סגירת עיצוב details-actions */
+        .btn-action-panel { /* עיצוב כללי לכפתורי פעולה בפאנל הפרטים */
+            width: 100%; /* רוחב מלא */
+            padding: 10px; /* ריווח פנימי */
+            border-radius: 8px; /* פינות מעוגלות */
+            border: none; /* ללא מסגרת */
+            font-size: 13px; /* גודל גופן */
+            font-weight: 600; /* הדגשת הכתב */
+            cursor: pointer; /* סמן לחיץ */
+            display: flex; /* סידור בשורה */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: center; /* מרכוז אופקי */
+            gap: 8px; /* רווח בין האייקון לטקסט */
+            text-decoration: none; /* ביטול קו תחתון של קישור */
+            transition: all 0.15s; /* מעבר חלק */
+        }
+        /* סגירת עיצוב btn-action-panel */
+        .btn-primary-action { /* כפתור פעולה ראשי בזהב */
+            background: linear-gradient(135deg, #e3b02b 0%, #c48a00 100%); /* מעבר צבעים זהב */
             color: #ffffff; /* טקסט לבן */
         }
-            /* סגירת עיצוב btn-gold */
-
-            .btn-gold:hover { /* מעבר עכבר על כפתור זהוב */
-                background-color: #c48a00; /* זהב כהה */
-            }
-        /* סגירת hover */
-
-        .btn-outline { /* כפתור משני עם מסגרת */
-            background-color: #fbf6e8; /* רקע שמנת */
-            color: #c48a00; /* טקסט זהב כהה */
-            border: 1px solid #f0e2b6; /* מסגרת זהובה עדינה */
+        /* סגירת עיצוב btn-primary-action */
+        .btn-secondary-action { /* כפתור שיתוף משני בגוון עדין */
+            background-color: #faf8f2; /* רקע שמנת */
+            border: 1px solid #ece6d5; /* מסגרת דקה */
+            color: #5c5850; /* טקסט אפור-חום */
         }
-        /* סגירת עיצוב btn-outline */
-
+        /* סגירת עיצוב btn-secondary-action */
         .btn-danger { /* כפתור מחיקה אדום */
             background-color: #fee2e2; /* רקע אדמדם בהיר */
             color: #b91c1c; /* טקסט אדום */
         }
         /* סגירת עיצוב btn-danger */
+        /* עיצוב חלונית שיתוף ושינוי שם קובץ (Modal) */
+        .share-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(30, 25, 15, 0.45);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+            .share-modal-overlay.open {
+                display: flex;
+                opacity: 1;
+            }
+
+        .share-modal-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 14px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+            border: 1px solid #ece8df;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.2s ease;
+        }
+
+        .share-modal-overlay.open .share-modal-card {
+            transform: scale(1);
+        }
+
+        .share-modal-header {
+            padding: 18px 24px;
+            background-color: #faf8f2;
+            border-bottom: 1px solid #ece6d5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .share-modal-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #c48a00;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .close-modal-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #858075;
+            cursor: pointer;
+            line-height: 1;
+            padding: 4px;
+            transition: color 0.15s;
+        }
+
+            .close-modal-btn:hover {
+                color: #2b2823;
+            }
+
+        .share-modal-body {
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .modal-form-group label {
+                font-size: 13px;
+                font-weight: 600;
+                color: #5c5850;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+                .modal-form-group label i {
+                    color: #c48a00;
+                    font-size: 13px;
+                }
+
+        .modal-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #dcd7ca;
+            background-color: #faf9f6;
+            color: #3d3b36;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+            .modal-input:focus {
+                border-color: #e3b02b;
+                box-shadow: 0 0 0 3px rgba(227, 176, 43, 0.18);
+                background-color: #ffffff;
+            }
+
+        .share-modal-footer {
+            padding: 16px 24px;
+            background-color: #faf8f2;
+            border-top: 1px solid #ece6d5;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .modal-cancel-btn {
+            padding: 9px 18px;
+            border-radius: 8px;
+            border: 1px solid #dcd7ca;
+            background: #ffffff;
+            color: #6a6458;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+            .modal-cancel-btn:hover {
+                background-color: #f1ede4;
+            }
+
+        .modal-submit-btn {
+            padding: 9px 20px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(135deg, #e3b02b 0%, #c48a00 100%);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(196, 138, 0, 0.3);
+            transition: opacity 0.15s, transform 0.1s;
+        }
+
+            .modal-submit-btn:hover {
+                opacity: 0.95;
+                transform: translateY(-1px);
+            }
     </style> <!-- סגירת בלוק העיצוב CSS -->
 </head> <!-- סגירת חלק ההגדרות העליון -->
 <body>
     <!-- פתיחת גוף המסמך -->
     <!-- טופס מוסתר להעלאת קובץ אמיתית לשרת ול-PostgreSQL -->
     <form method="post" asp-page-handler="Upload" enctype="multipart/form-data" id="uploadForm" style="display: none;">
-        <!-- טופס שליחת קובץ -->
-        <input type="file" name="uploadedFile" id="hiddenFileInput" onchange="document.getElementById('uploadForm').submit()" /> <!-- שליחה אוטומטית מיד לאחר בחירת קובץ -->
+        <input type="file" name="uploadedFile" id="realFileInput" onchange="document.getElementById('uploadForm').submit();" /> <!-- שדה קלט הקובץ שמופעל בלחיצה עקיפה -->
     </form> <!-- סגירת טופס ההעלאה -->
-
+    <!-- טופס מוסתר למחיקת קובץ -->
+    <form method="post" asp-page-handler="Delete" id="deleteForm" style="display: none;">
+        <input type="hidden" name="fileId" id="deleteFileIdInput" value="" /> <!-- מזהה הקובץ למחיקה -->
+    </form> <!-- סגירת טופס המחיקה -->
+    <!-- סרגל צדדי שמאלי לניווט -->
     <aside class="sidebar" id="sidebar">
-        <!-- פתיחת הסרגל הצדדי -->
+        <!-- כותרת המותג והלוגו -->
         <div class="brand-header">
-            <!-- לוגו המערכת -->
-            <i class="fa-solid fa-folder-open brand-icon"></i> <!-- אייקון התיקייה הממותג -->
+            <i class="fa-solid fa-folder-closed brand-icon"></i> <!-- אייקון תיקייה צהוב ממותג -->
             <span class="hide-on-collapse">SecureShare</span> <!-- שם המערכת -->
-        </div> <!-- סגירת כותרת הלוגו -->
-
-        <button type="button" class="btn-upload-main" onclick="document.getElementById('hiddenFileInput').click()">
-            <!-- כפתור העלאת קובץ זהוב -->
-            <i class="fa-solid fa-cloud-arrow-up"></i> <!-- אייקון העלאה לענן -->
+        </div> <!-- סגירת כותרת מותג -->
+        <!-- כפתור העלאת קובץ ראשי -->
+        <button class="btn-upload-main" type="button" onclick="document.getElementById('realFileInput').click();">
+            <i class="fa-solid fa-cloud-arrow-up"></i> <!-- אייקון ענן להעלאה -->
             <span class="hide-on-collapse">Upload File</span> <!-- טקסט הכפתור -->
         </button> <!-- סגירת כפתור ההעלאה -->
-
         <nav class="nav-menu">
             <!-- תפריט קטגוריות דינמי -->
             <div class="nav-item active" onclick="filterCategory('all', 'My Files', this)">
@@ -701,222 +825,227 @@
                 <i class="fa-solid fa-hard-drive"></i> <!-- אייקון כונן -->
                 <span class="hide-on-collapse">My Files</span> <!-- שם הקטגוריה -->
             </div> <!-- סגירת פריט תפריט -->
-
+            <!-- לשונית שיתוף קובץ חדש (מעל Shared with Me) -->
+            <div class="nav-item" onclick="openShareModal()">
+                <!-- פתיחת חלונית שיתוף קובץ -->
+                <i class="fa-solid fa-share-nodes"></i> <!-- אייקון שיתוף -->
+                <span class="hide-on-collapse">Share File</span> <!-- שם הלשונית -->
+            </div> <!-- סגירת פריט תפריט -->
             <div class="nav-item" onclick="filterCategory('shared', 'Shared with Me', this)">
                 <!-- קטגוריית קבצים משותפים -->
                 <i class="fa-solid fa-user-group"></i> <!-- אייקון שיתוף משתמשים -->
                 <span class="hide-on-collapse">Shared with Me</span> <!-- שם הקטגוריה -->
             </div> <!-- סגירת פריט תפריט -->
-
             <div class="nav-item" onclick="filterCategory('starred', 'Starred Files', this)">
                 <!-- קטגוריית מועדפים -->
                 <i class="fa-solid fa-star"></i> <!-- אייקון כוכב -->
                 <span class="hide-on-collapse">Starred</span> <!-- שם הקטגוריה -->
             </div> <!-- סגירת פריט תפריט -->
-
             <div class="nav-item" onclick="filterCategory('recent', 'Recent Uploads', this)">
                 <!-- קטגוריית קבצים אחרונים -->
                 <i class="fa-solid fa-clock-rotate-left"></i> <!-- אייקון שעון -->
                 <span class="hide-on-collapse">Recent</span> <!-- שם הקטגוריה -->
             </div> <!-- סגירת פריט תפריט -->
         </nav> <!-- סגירת תפריט הניווט -->
-
+        <!-- תיבת סטטוס נפח אחסון בתחתית הסרגל -->
         <div class="storage-box hide-on-collapse">
-            <!-- מד נפח אחסון אמיתי מתוך PostgreSQL -->
             <div class="storage-header">
-                <!-- שורת כותרת האחסון -->
-                <span>Cloud Storage</span> <!-- תווית -->
-                <span>@Model.StoragePercent%</span> <!-- אחוז שימוש מחושב בשרת -->
-            </div> <!-- סגירת כותרת האחסון -->
-            <div class="progress-track">
-                <!-- מסילת פס ההתקדמות -->
-                <div class="progress-fill" style="width: @Model.StoragePercent%;"></div> <!-- מילוי זהוב לפי אחוז השימוש -->
-            </div> <!-- סגירת המסילה -->
-            <span class="storage-subtext">@Model.UsedMegabytes MB of 10 GB used</span> <!-- פירוט הנפח בשימוש -->
-        </div> <!-- סגירת קופסת האחסון -->
-    </aside> <!-- סגירת הסרגל הצדדי -->
-
-    <div class="main-wrapper">
-        <!-- פתיחת המעטפת המרכזית -->
-
-        <header class="top-header">
-            <!-- סרגל ניווט וחיפוש עליון -->
-            <div class="header-left">
-                <!-- צד שמאל של הסרגל העליון -->
-                <button type="button" class="toggle-sidebar-btn" onclick="toggleSidebar()" title="Toggle Menu">
-                    <!-- כפתור כיווץ/הרחבת התפריט -->
-                    <i class="fa-solid fa-bars"></i> <!-- אייקון שלושת הקווים -->
-                </button> <!-- סגירת הכפתור -->
-
-                <div class="search-bar">
-                    <!-- תיבת חיפוש בזמן אמת -->
-                    <i class="fa-solid fa-magnifying-glass"></i> <!-- אייקון זכוכית מגדלת -->
-                    <input type="text" id="fileSearchInput" onkeyup="searchFiles()" placeholder="Search files, folders, or shared links..." /> <!-- שדה הקלדה לסינון מיידי -->
-                </div> <!-- סגירת תיבת החיפוש -->
-            </div> <!-- סגירת צד שמאל -->
-
-            <div class="header-right">
-                <!-- צד ימין של הסרגל העליון -->
-                <div class="user-pill">
-                    <!-- תגית המשתמש המחובר מתוך ה-Session -->
-                    <div class="user-avatar">@Model.UserInitials</div> <!-- הצגת 2 האותיות הראשונות -->
-                    <span>@Model.UserEmail</span> <!-- הצגת האימייל הדינמי -->
-                </div> <!-- סגירת תגית המשתמש -->
-                <a asp-page="/Index" class="logout-link">
-                    <!-- קישור התנתקות חזרה לעמוד ה-Login -->
-                    <i class="fa-solid fa-right-from-bracket"></i> Log Out <!-- אייקון וטקסט יציאה -->
-                </a> <!-- סגירת קישור ההתנתקות -->
-            </div> <!-- סגירת צד ימין -->
-        </header> <!-- סגירת הסרגל העליון -->
-
-        <div class="content-body">
-            <!-- גוף אזור העבודה -->
-
-            <main class="files-workspace">
-                <!-- אזור הקבצים המרכזי -->
-                <div class="workspace-toolbar">
-                    <!-- סרגל כותרת וכפתורי תצוגה -->
-                    <h1 class="section-heading" id="currentCategoryTitle">My Files</h1> <!-- כותרת דינמית -->
-
-                    <div class="view-controls">
-                        <!-- כפתורי החלפת תצוגה בין רשת לרשימה -->
-                        <button type="button" class="view-btn active" id="gridViewBtn" onclick="setViewMode('grid')" title="Grid View">
-                            <!-- כפתור תצוגת כרטיסיות -->
-                            <i class="fa-solid fa-grip"></i> <!-- אייקון רשת -->
-                        </button> <!-- סגירת הכפתור -->
-                        <button type="button" class="view-btn" id="listViewBtn" onclick="setViewMode('list')" title="List View">
-                            <!-- כפתור תצוגת שורות -->
-                            <i class="fa-solid fa-list"></i> <!-- אייקון רשימה -->
-                        </button> <!-- סגירת הכפתור -->
-                    </div> <!-- סגירת כפתורי התצוגה -->
-                </div> <!-- סגירת סרגל הכותרת -->
-                @* בדיקה בשרת האם למשתמש עדיין אין קבצים במסד הנתונים *@
-                @if (Model.Files.Count == 0)
-                {
-                <div class="empty-state" id="emptyStateBox">
-                    <!-- תיבת המצב הריק -->
-                    <div class="empty-icon-circle">
-                        <!-- עיגול אייקון -->
-                        <i class="fa-solid fa-folder-open"></i> <!-- אייקון תיקייה ריקה -->
-                    </div> <!-- סגירת העיגול -->
-                    <h3>No files uploaded yet</h3> <!-- כותרת מצב ריק -->
-                    <p>Your personal workspace is ready. Click the button below to upload and save your first file securely.</p> <!-- הסבר קצר -->
-                    <button type="button" class="btn-upload-main" style="width: auto; margin-bottom: 0;" onclick="document.getElementById('hiddenFileInput').click()">
-                        <!-- כפתור העלאה ישיר -->
-                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Your First File <!-- טקסט הכפתור -->
-                    </button> <!-- סגירת הכפתור -->
-                </div>  <!-- סגירת תיבת המצב הריק -->
-                }
-                else
-                {
-                <div class="files-grid" id="filesContainer">
-                    <!-- רשת הקבצים מתוך PostgreSQL -->
-                    @foreach (var file in Model.Files) // לולאה העוברת על כל הקבצים של המשתמש ממסד הנתונים
-                        {
-                    <div class="file-card" data-category="all recent" data-starred="@(file.IsStarred ? "true" : "false")" onclick="openDetails(@file.Id, '@file.FileName.Replace("'", "\\'")', '@file.ContentType', '@file.FormattedSize', '@file.UploadedAt.ToString("MMM dd, yyyy HH:mm")', this)">
-                        <!-- כרטיסיית קובץ -->
-                        <div class="file-card-top">
-                            <!-- חלק עליון -->
-                            <i class="fa-solid fa-file-lines file-type-icon"></i> <!-- אייקון קובץ זהוב -->
-                            <form method="post" asp-page-handler="ToggleStar" onclick="event.stopPropagation();">
-                                <!-- טופס לשמירת כוכב ב-PostgreSQL -->
-                                <input type="hidden" name="fileId" value="@file.Id" /> <!-- מזהה הקובץ -->
-                                <button type="submit" class="star-btn @(file.IsStarred ? "starred" : "")" title="Star file">
-                                    <!-- כפתור כוכב -->
-                                    <i class="fa-solid fa-star"></i> <!-- אייקון כוכב -->
-                                </button> <!-- סגירת הכפתור -->
-                            </form> <!-- סגירת טופס הכוכב -->
-                        </div> <!-- סגירת חלק עליון -->
-                        <div class="file-name">@file.FileName</div> <!-- שם הקובץ ממסד הנתונים -->
-                        <div class="file-meta">
-                            <!-- פרטי הקובץ -->
-                            <span>@file.FormattedSize</span> <!-- גודל מחושב -->
-                            <span>@file.UploadedAt.ToString("MMM dd")</span> <!-- תאריך העלאה -->
-                        </div> <!-- סגירת פרטי הקובץ -->
-                    </div>  <!-- סגירת כרטיסיית הקובץ -->
-                        }
-                </div>  <!-- סגירת רשת הקבצים -->
-                }
-            </main> <!-- סגירת אזור העבודה המרכזי -->
-
-            <aside class="details-panel" id="detailsPanel">
-                <!-- פאנל פרטים, הורדה ומחיקה מימין -->
-                <div class="panel-header">
-                    <!-- כותרת הפאנל -->
-                    <h3 style="font-size: 16px;">File Details</h3> <!-- כותרת -->
-                    <button type="button" class="close-panel-btn" onclick="closeDetails()"><i class="fa-solid fa-xmark"></i></button> <!-- כפתור סגירה X -->
-                </div> <!-- סגירת כותרת הפאנל -->
-
-                <div class="panel-preview">
-                    <!-- תצוגת אייקון גדולה -->
-                    <i class="fa-solid fa-file"></i> <!-- אייקון קובץ -->
-                    <div id="detailFileName" style="margin-top: 12px; font-weight: 700; font-size: 15px; word-break: break-all;">Select a file</div> <!-- שם הקובץ הנבחר -->
-                </div> <!-- סגירת תצוגת האייקון -->
-
-                <div class="panel-info-list">
-                    <!-- רשימת נתוני הקובץ -->
-                    <div class="info-row"><span class="info-label">Type</span><span class="info-value" id="detailFileType">-</span></div> <!-- סוג הקובץ -->
-                    <div class="info-row"><span class="info-label">Size</span><span class="info-value" id="detailFileSize">-</span></div> <!-- גודל הקובץ -->
-                    <div class="info-row"><span class="info-label">Uploaded</span><span class="info-value" id="detailFileDate">-</span></div> <!-- תאריך העלאה -->
-                </div> <!-- סגירת רשימת הנתונים -->
-
-                <a id="downloadFileLink" href="#" class="panel-action-btn btn-gold">
-                    <!-- כפתור הורדה אמיתית מהשרת -->
-                    <i class="fa-solid fa-download"></i> Download File <!-- טקסט כפתור הורדה -->
-                </a> <!-- סגירת כפתור ההורדה -->
-
-                <button type="button" class="panel-action-btn btn-outline" onclick="copyShareLink()">
-                    <!-- כפתור העתקת קישור שיתוף -->
-                    <i class="fa-solid fa-link"></i> <span id="shareBtnText">Copy Share Link</span> <!-- טקסט כפתור השיתוף -->
-                </button> <!-- סגירת כפתור השיתוף -->
-
-                <form method="post" asp-page-handler="Delete" style="margin-top: 6px;">
-                    <!-- טופס מחיקת קובץ מ-PostgreSQL ומהשרת -->
-                    <input type="hidden" name="fileId" id="deleteFileIdInput" value="" /> <!-- מזהה הקובץ למחיקה -->
-                    <button type="submit" class="panel-action-btn btn-danger">
-                        <!-- כפתור מחיקה -->
-                        <i class="fa-solid fa-trash"></i> Delete File <!-- טקסט כפתור מחיקה -->
-                    </button> <!-- סגירת כפתור המחיקה -->
-                </form> <!-- סגירת טופס המחיקה -->
-            </aside> <!-- סגירת פאנל הפרטים -->
-
-        </div> <!-- סגירת גוף אזור העבודה -->
-    </div> <!-- סגירת המעטפת המרכזית -->
-
+                <span>Cloud Storage</span> <!-- כותרת -->
+                <span>@Model.StoragePercent%</span> <!-- אחוז שטח בשימוש מחושב מתוך 10GB -->
+            </div> <!-- סגירת כותרת אחסון -->
+            <div class="progress-bar-bg">
+                <!-- רקע פס התקדמות -->
+                <div class="progress-bar-fill" style="width: @(Model.StoragePercent)%;"></div> <!-- פס מילוי חי לפי השימוש -->
+            </div> <!-- סגירת פס התקדמות -->
+            <div class="storage-text">
+                @Model.UsedMegabytes MB of 10 GB used <!-- חישוב מגה בייט אמיתי מתוך מסד הנתונים -->
+            </div> <!-- סגירת טקסט אחסון -->
+        </div> <!-- סגירת תיבת אחסון -->
+    </aside> <!-- סגירת סרגל צדדי -->
+    <!-- אזור תוכן ראשי -->
+    <main class="main-content">
+        <!-- סרגל עליון -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <!-- כפתור פתיחה/סגירה של הסרגל השמאלי -->
+                <button class="btn-toggle-sidebar" type="button" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i> <!-- אייקון תפריט המבורגר -->
+                </button> <!-- סגירת כפתור תפריט -->
+                <!-- תיבת חיפוש קבצים -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i> <!-- אייקון חיפוש -->
+                    <input type="text" id="fileSearchInput" placeholder="Search files, folders, or shared links..." onkeyup="searchFiles()" /> <!-- שדה חיפוש בזמן אמת -->
+                </div> <!-- סגירת תיבת חיפוש -->
+            </div> <!-- סגירת צד שמאל עליון -->
+            <div class="top-bar-right">
+                <!-- תגית מזהה משתמש מחובר -->
+                <div class="user-profile-badge">
+                    <div class="user-avatar-circle">
+                        @Model.UserInitials <!-- ראשי תיבות של המשתמש מחושבות מהאימייל -->
+                    </div> <!-- סגירת אווטאר -->
+                    <span class="user-email-text">@Model.UserEmail</span> <!-- אימייל המשתמש המחובר מה-Session -->
+                </div> <!-- סגירת תגית פרופיל -->
+                <!-- כפתור התנתקות והחזרה לדף ההתחברות -->
+                <a href="/Index" class="btn-logout" title="Log Out">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> <!-- אייקון יציאה -->
+                    <span>Log Out</span> <!-- טקסט התנתקות -->
+                </a> <!-- סגירת כפתור התנתקות -->
+            </div> <!-- סגירת צד ימין עליון -->
+        </header> <!-- סגירת סרגל עליון -->
+        <!-- אזור הגלילה הראשי של הקבצים -->
+        <div class="content-scrollable">
+            <div class="section-header">
+                <!-- כותרת ראשית לקטגוריה המוצגת -->
+                <h2 class="section-title" id="currentCategoryTitle">My Files</h2>
+                <!-- כפתורי שליטה בין תצוגת רשת לתצוגת רשימה -->
+                <div class="view-controls">
+                    <button class="view-btn active" id="btnGridView" type="button" onclick="setViewMode('grid')" title="Grid View">
+                        <i class="fa-solid fa-border-all"></i> <!-- אייקון רשת -->
+                    </button> <!-- סגירת כפתור רשת -->
+                    <button class="view-btn" id="btnListView" type="button" onclick="setViewMode('list')" title="List View">
+                        <i class="fa-solid fa-list-ul"></i> <!-- אייקון רשימה -->
+                    </button> <!-- סגירת כפתור רשימה -->
+                </div> <!-- סגירת כפתורי תצוגה -->
+            </div> <!-- סגירת כותרת אזור הקבצים -->
+            @* בדיקה במסד הנתונים: האם יש קבצים למשתמש הנוכחי *@
+            @if (Model.Files == null || Model.Files.Count == 0)
+            {
+                <!-- תצוגת מצב ריק במידה ואין עדיין קבצים במערכת -->
+            <div class="empty-state">
+                <div class="empty-state-icon-circle">
+                    <i class="fa-solid fa-folder-open"></i> <!-- אייקון תיקייה ריקה -->
+                </div> <!-- סגירת עיגול אייקון -->
+                <h3 class="empty-state-title">No files uploaded yet</h3> <!-- כותרת מצב ריק -->
+                <p class="empty-state-subtitle">Your personal workspace is ready. Click the button below to upload and save your first file securely.</p> <!-- תת כותרת -->
+                <!-- כפתור העלאה מהיר מתוך המצב הריק -->
+                <button class="btn-empty-upload" type="button" onclick="document.getElementById('realFileInput').click();">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> <!-- אייקון העלאה -->
+                    <span>Upload Your First File</span> <!-- טקסט הכפתור -->
+                </button> <!-- סגירת כפתור העלאה -->
+            </div>  <!-- סגירת מצב ריק -->
+            }
+            else
+            {
+ <!-- רשת כרטיסיות הקבצים מתוך PostgreSQL -->
+            <div class="files-grid" id="filesContainer">
+                @foreach (var file in Model.Files)
+                    {
+                        <!-- כרטיסיית קובץ בודדת הנשלפת מהמסד -->
+                <div class="file-card" data-starred="@file.IsStarred.ToString().ToLower()" data-category="all recent @(file.IsSharedWithMe ? "shared" : "")" onclick="openDetails('@file.Id', '@file.FileName', '@file.ContentType', '@file.FormattedSize', '@file.UploadedAt.ToString("MMM dd, yyyy")', this)">
+                    <div class="file-card-top">
+                        <div class="file-icon-large">
+                            @* הצגת אייקון מותאם לפי סוג הקובץ *@
+                            @if (file.ContentType.Contains("image"))
+                                    {
+                            <i class="fa-solid fa-file-image"></i>  <!-- אייקון תמונה -->
+                                    }
+                                    else if (file.ContentType.Contains("pdf"))
+                                    {
+                            <i class="fa-solid fa-file-pdf"></i>  <!-- אייקון PDF -->
+                                    }
+                                    else if (file.ContentType.Contains("zip") || file.ContentType.Contains("rar"))
+                                    {
+                            <i class="fa-solid fa-file-zipper"></i>  <!-- אייקון קובץ דחוס -->
+                                    }
+                                    else
+                                    {
+                            <i class="fa-solid fa-file-lines"></i>  <!-- אייקון מסמך כללי -->
+                                    }
+                        </div> <!-- סגירת אייקון קובץ -->
+                        <!-- טופס סימון כוכב (מועדף) מול מסד הנתונים -->
+                        <form method="post" asp-page-handler="ToggleStar" onclick="event.stopPropagation();">
+                            <input type="hidden" name="fileId" value="@file.Id" /> <!-- מזהה הקובץ -->
+                            <button type="submit" class="btn-star @(file.IsStarred ? "active" : "")" title="Toggle Star">
+                                <i class="fa-solid fa-star"></i> <!-- אייקון כוכב -->
+                            </button> <!-- סגירת כפתור כוכב -->
+                        </form> <!-- סגירת טופס כוכב -->
+                    </div> <!-- סגירת חלק עליון של כרטיסייה -->
+                    <div class="file-name" title="@file.FileName">@file.FileName</div> <!-- שם הקובץ המקורי -->
+                    <div class="file-meta">
+                        <span>@file.FormattedSize</span> <!-- גודל מחושב -->
+                        <span>@file.UploadedAt.ToString("MMM dd")</span> <!-- תאריך העלאה מקוצר -->
+                    </div> <!-- סגירת מטא דאטה -->
+                </div>  <!-- סגירת כרטיסיית קובץ -->
+                    }
+            </div>  <!-- סגירת קונטיינר הקבצים -->
+            }
+        </div> <!-- סגירת אזור הגלילה הראשי -->
+    </main> <!-- סגירת אזור תוכן ראשי -->
+    <!-- פאנל צדדי ימני להצגת פרטי קובץ שנבחר -->
+    <aside class="details-panel" id="detailsPanel">
+        <div class="details-header">
+            <span class="details-header-title">File Details</span> <!-- כותרת הפאנל -->
+            <button class="btn-close-details" type="button" onclick="closeDetails()">&times;</button> <!-- כפתור סגירה -->
+        </div> <!-- סגירת כותרת פאנל -->
+        <div class="details-preview-box">
+            <i class="fa-solid fa-file-shield"></i> <!-- אייקון תצוגה מקדימה -->
+        </div> <!-- סגירת תצוגה מקדימה -->
+        <div class="details-item">
+            <div class="details-label">File Name</div> <!-- תווית שם קובץ -->
+            <div class="details-value" id="detailFileName">-</div> <!-- שם הקובץ הדינמי -->
+        </div> <!-- סגירת שורת מידע -->
+        <div class="details-item">
+            <div class="details-label">Type</div> <!-- תווית סוג -->
+            <div class="details-value" id="detailFileType">-</div> <!-- סוג הקובץ הדינמי -->
+        </div> <!-- סגירת שורת מידע -->
+        <div class="details-item">
+            <div class="details-label">Size</div> <!-- תווית גודל -->
+            <div class="details-value" id="detailFileSize">-</div> <!-- גודל הקובץ הדינמי -->
+        </div> <!-- סגירת שורת מידע -->
+        <div class="details-item">
+            <div class="details-label">Uploaded Date</div> <!-- תווית תאריך העלאה -->
+            <div class="details-value" id="detailFileDate">-</div> <!-- תאריך הקובץ הדינמי -->
+        </div> <!-- סגירת שורת מידע -->
+        <div class="details-actions">
+            <!-- כפתור שינוי שם קובץ -->
+            <button type="button" class="btn-action-panel btn-primary-action" onclick="openRenameModal()">
+                <i class="fa-solid fa-pen-to-square"></i> <!-- אייקון שינוי שם -->
+                <span>Rename File</span> <!-- טקסט כפתור -->
+            </button> <!-- סגירת כפתור שינוי שם -->
+            <!-- כפתור העתקת קישור שיתוף מהיר -->
+            <button type="button" class="btn-action-panel btn-secondary-action" onclick="copyShareLink()">
+                <i class="fa-solid fa-link"></i> <!-- אייקון קישור -->
+                <span id="shareBtnText">Copy Share Link</span> <!-- טקסט כפתור קישור -->
+            </button> <!-- סגירת כפתור שיתוף -->
+            <!-- כפתור מחיקת קובץ מהשרת וממסד הנתונים -->
+            <button type="button" class="btn-action-panel btn-danger" onclick="document.getElementById('deleteForm').submit();">
+                <i class="fa-solid fa-trash-can"></i> <!-- אייקון פח אשפה -->
+                <span>Delete File</span> <!-- טקסט מחיקה -->
+            </button> <!-- סגירת כפתור מחיקה -->
+        </div> <!-- סגירת אזור כפתורי פעולה -->
+    </aside> <!-- סגירת פאנל פרטים -->
+    <!-- קוד JavaScript לניהול האינטראקציה והתצוגה בדף -->
     <script>
-    // פתיחת בלוק קוד JavaScript בצד הלקוח
-        let selectedFileId = 0; // משתנה השומר את מזהה הקובץ שנבחר כרגע
-
-        function toggleSidebar() { // פונקציה לכיווץ והרחבת התפריט הצדדי
-            document.getElementById('sidebar').classList.toggle('collapsed'); // הוספה או הסרה של מחלקת collapsed
+        let selectedFileId = null; // משתנה גלובלי לשמירת מזהה הקובץ הנבחר
+        let selectedFileName = ''; // משתנה לשמירת שם הקובץ הנבחר לצורך שינוי שם
+        function toggleSidebar() { // פונקציה להרחבה או כיווץ של הסרגל הצדדי
+            const sidebar = document.getElementById('sidebar'); // איתור הסרגל לפי מזהה
+            sidebar.classList.toggle('collapsed'); // הוספה או הסרה של המחלקה collapsed
         } // סגירת פונקציית toggleSidebar
-
-        function setViewMode(mode) { // פונקציה להחלפה דינמית בין תצוגת רשת לרשימה
-            const container = document.getElementById('filesContainer'); // איתור מיכל הקבצים
-            if (!container) return; // יציאה אם אין קבצים בדף
-            const gridBtn = document.getElementById('gridViewBtn'); // איתור כפתור תצוגת רשת
-            const listBtn = document.getElementById('listViewBtn'); // איתור כפתור תצוגת רשימה
-
-            if (mode === 'list') { // אם נבחרה תצוגת רשימה
-                container.classList.add('list-mode'); // הוספת מחלקת תצוגת שורות
+        function setViewMode(mode) { // פונקציה למעבר בין תצוגת רשת (Grid) לתצוגת רשימה (List)
+            const container = document.getElementById('filesContainer'); // איתור אזור הקבצים
+            const gridBtn = document.getElementById('btnGridView'); // כפתור רשת
+            const listBtn = document.getElementById('btnListView'); // כפתור רשימה
+            if (!container) return; // יציאה אם אין קבצים עדיין
+            if (mode === 'list') { // אם נבחר מצב רשימה
+                container.classList.remove('files-grid'); // ביטול עיצוב רשת
+                container.classList.add('files-list'); // הפעלת עיצוב רשימה
                 listBtn.classList.add('active'); // סימון כפתור הרשימה כפעיל
                 gridBtn.classList.remove('active'); // הסרת סימון פעיל מכפתור הרשת
-            } else { // אחרת (אם נבחרה תצוגת רשת)
-                container.classList.remove('list-mode'); // חזרה לתצוגת כרטיסיות
+            } else { // אם נבחר מצב רשת
+                container.classList.remove('files-list'); // ביטול עיצוב רשימה
+                container.classList.add('files-grid'); // הפעלת עיצוב רשת
                 gridBtn.classList.add('active'); // סימון כפתור הרשת כפעיל
                 listBtn.classList.remove('active'); // הסרת סימון פעיל מכפתור הרשימה
             } // סגירת תנאי הבדיקה
         } // סגירת פונקציית setViewMode
-
         function filterCategory(category, title, element) { // פונקציה לסינון הקבצים לפי קטגוריה
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active')); // הסרת הדגשה מכל פריטי התפריט
             element.classList.add('active'); // הדגשת הפריט שנלחץ
             document.getElementById('currentCategoryTitle').innerText = title; // עדכון כותרת העמוד
-
             document.querySelectorAll('.file-card').forEach(card => { // מעבר על כל כרטיסיות הקבצים
                 const categories = card.getAttribute('data-category') || 'all'; // שליפת קטגוריות הקובץ
                 const isStarred = card.getAttribute('data-starred') === 'true'; // בדיקה האם הקובץ מסומן בכוכב
-
                 if (category === 'starred') { // אם נבחרה קטגוריית מועדפים
                     card.style.display = isStarred ? 'flex' : 'none'; // הצגת מועדפים בלבד
                 } else { // עבור שאר הקטגוריות
@@ -924,7 +1053,6 @@
                 } // סגירת תנאי הסינון
             }); // סגירת הלולאה
         } // סגירת פונקציית filterCategory
-
         function searchFiles() { // פונקציה לחיפוש קבצים בזמן אמת
             const query = document.getElementById('fileSearchInput').value.toLowerCase(); // קריאת טקסט החיפוש
             document.querySelectorAll('.file-card').forEach(card => { // מעבר על כל הקבצים במסך
@@ -932,34 +1060,170 @@
                 card.style.display = fileName.includes(query) ? 'flex' : 'none'; // הצגה או הסתרה לפי התאמה
             }); // סגירת הלולאה
         } // סגירת פונקציית searchFiles
-
         function openDetails(id, name, type, size, date, cardElement) { // פונקציה לפתיחת פאנל הפרטים מימין
             selectedFileId = id; // שמירת מזהה הקובץ הנבחר
+            selectedFileName = name; // שמירת שם הקובץ הנבחר
             document.querySelectorAll('.file-card').forEach(c => c.classList.remove('selected')); // הסרת סימון בחירה מכל הכרטיסיות
             cardElement.classList.add('selected'); // סימון הכרטיסייה שנלחצה כנבחרת
-
             document.getElementById('detailFileName').innerText = name; // הזרקת שם הקובץ לפאנל
             document.getElementById('detailFileType').innerText = type; // הזרקת סוג הקובץ לפאנל
             document.getElementById('detailFileSize').innerText = size; // הזרקת גודל הקובץ לפאנל
             document.getElementById('detailFileDate').innerText = date; // הזרקת תאריך הקובץ לפאנל
-            document.getElementById('downloadFileLink').href = `?handler=Download&fileId=${id}`; // קישור כפתור ההורדה לנתיב ההורדה בשרת
             document.getElementById('deleteFileIdInput').value = id; // הזרקת מזהה הקובץ לטופס המחיקה
             document.getElementById('shareBtnText').innerText = 'Copy Share Link'; // איפוס טקסט כפתור השיתוף
-
             document.getElementById('detailsPanel').classList.add('open'); // פתיחת הפאנל הצדדי
         } // סגירת פונקציית openDetails
-
         function closeDetails() { // פונקציה לסגירת פאנל הפרטים הצדדי
             document.getElementById('detailsPanel').classList.remove('open'); // סגירת הפאנל
             document.querySelectorAll('.file-card').forEach(c => c.classList.remove('selected')); // הסרת סימון הבחירה
         } // סגירת פונקציית closeDetails
-
         function copyShareLink() { // פונקציה להעתקת קישור הורדה/שיתוף ללוח
             const shareUrl = `${window.location.origin}/Dashboard?handler=Download&fileId=${selectedFileId}`; // בניית כתובת ההורדה המלאה
             navigator.clipboard.writeText(shareUrl); // העתקת הקישור ללוח
             document.getElementById('shareBtnText').innerText = 'Link Copied!'; // מתן חיווי למשתמש
         } // סגירת פונקציית copyShareLink
+        // פונקציות לניהול חלונית שיתוף קובץ
+        function openShareModal() {
+            const overlay = document.getElementById('shareModalOverlay');
+            overlay.classList.add('open');
+        }
+        function closeShareModal() {
+            const overlay = document.getElementById('shareModalOverlay');
+            overlay.classList.remove('open');
+        }
+        function handleOverlayClick(event) {
+            // סגירה בלחיצה על הרקע הכהה מחוץ לחלונית
+            if (event.target.id === 'shareModalOverlay') {
+                closeShareModal();
+            }
+        }
+        function toggleExpirationField() {
+            // הצגת שדה משך הזמן רק אם נבחר זמן מוגבל
+            const permissionSelect = document.getElementById('sharePermission');
+            const expGroup = document.getElementById('expirationFieldGroup');
+            if (permissionSelect.value === 'limited') {
+                expGroup.style.display = 'flex';
+            } else {
+                expGroup.style.display = 'none';
+            }
+        }
+        function openRenameModal() { // פונקציה לפתיחת חלונית שינוי שם
+            if (!selectedFileId) return;
+            document.getElementById('modalRenameFileId').value = selectedFileId;
+            document.getElementById('modalNewFileName').value = selectedFileName;
+            document.getElementById('renameModalOverlay').classList.add('open');
+            setTimeout(() => {
+                const input = document.getElementById('modalNewFileName');
+                input.focus();
+                const dotIdx = input.value.lastIndexOf('.');
+                if (dotIdx > 0) input.setSelectionRange(0, dotIdx);
+                else input.select();
+            }, 60);
+        }
+        function closeRenameModal() { // סגירת חלונית שינוי שם
+            document.getElementById('renameModalOverlay').classList.remove('open');
+        }
+        function handleRenameOverlayClick(event) { // סגירה בלחיצה מחוץ לחלונית
+            if (event.target.id === 'renameModalOverlay') {
+                closeRenameModal();
+            }
+        }
+        // סגירה גם בלחיצה על מקש Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeShareModal();
+                closeRenameModal();
+            }
+        });
     </script> <!-- סגירת בלוק ה-JavaScript -->
-
+    <!-- חלונית קופצת (Modal) לשיתוף קובץ -->
+    <div id="shareModalOverlay" class="share-modal-overlay" onclick="handleOverlayClick(event)">
+        <div class="share-modal-card">
+            <div class="share-modal-header">
+                <div class="share-modal-title">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <h3>Share File</h3>
+                </div>
+                <button type="button" class="close-modal-btn" onclick="closeShareModal()">&times;</button>
+            </div>
+            <form id="shareFileForm" method="post" asp-page-handler="ShareFile">
+                <div class="share-modal-body">
+                    <!-- בחירת קובץ לשיתוף מתוך הקבצים הקיימים -->
+                    <div class="modal-form-group">
+                        <label for="shareSelectFile"><i class="fa-solid fa-file"></i> Select File</label>
+                        <select id="shareSelectFile" name="fileId" class="modal-input" required>
+                            <option value="" disabled selected>Choose a file to share...</option>
+                            @foreach (var file in Model.Files)
+                            {
+                            <option value="@file.Id">@file.FileName (@file.FormattedSize)</option>
+                            }
+                        </select>
+                    </div>
+                    <!-- הזנת שם משתמש של הנמען בלבד -->
+                    <div class="modal-form-group">
+                        <label for="shareTargetUser"><i class="fa-solid fa-user"></i> Recipient Username</label>
+                        <input type="text" id="shareTargetUser" name="targetUsername" class="modal-input" placeholder="Enter recipient's username" required />
+                    </div>
+                    <!-- בחירת רמת הרשאה -->
+                    <div class="modal-form-group">
+                        <label for="sharePermission"><i class="fa-solid fa-shield-halved"></i> Access Permission</label>
+                        <select id="sharePermission" name="permission" class="modal-input" onchange="toggleExpirationField()">
+                            <option value="view">View Only (רק צפייה)</option>
+                            <option value="edit">View & Edit / Download (צפייה ועריכה)</option>
+                            <option value="limited">Time-Limited View (צפייה לזמן מוגבל)</option>
+                        </select>
+                    </div>
+                    <!-- שדה תוקף (מוסתר כברירת מחדל ונפתח רק בבחירת זמן מוגבל) -->
+                    <div id="expirationFieldGroup" class="modal-form-group" style="display: none;">
+                        <label for="shareExpiration"><i class="fa-solid fa-clock"></i> Access Duration / Expiry</label>
+                        <select id="shareExpiration" name="expirationHours" class="modal-input">
+                            <option value="1">1 Hour (שעה אחת)</option>
+                            <option value="24" selected>24 Hours (יום אחד)</option>
+                            <option value="72">3 Days (3 ימים)</option>
+                            <option value="168">7 Days (שבוע)</option>
+                        </select>
+                    </div>
+                    <!-- הערה אופציונלית לנמען -->
+                    <div class="modal-form-group">
+                        <label for="shareNotes"><i class="fa-regular fa-comment-dots"></i> Optional Message</label>
+                        <input type="text" id="shareNotes" name="notes" class="modal-input" placeholder="Add a note for the recipient (optional)" />
+                    </div>
+                </div>
+                <div class="share-modal-footer">
+                    <button type="button" class="modal-cancel-btn" onclick="closeShareModal()">Cancel</button>
+                    <button type="submit" class="modal-submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i> Send Share
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- חלונית קופצת (Modal) לשינוי שם קובץ -->
+    <div id="renameModalOverlay" class="share-modal-overlay" onclick="handleRenameOverlayClick(event)">
+        <div class="share-modal-card" style="max-width: 420px;">
+            <div class="share-modal-header">
+                <div class="share-modal-title">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <h3>Rename File</h3>
+                </div>
+                <button type="button" class="close-modal-btn" onclick="closeRenameModal()">&times;</button>
+            </div>
+            <form method="post" asp-page-handler="Rename">
+                <input type="hidden" name="fileId" id="modalRenameFileId" value="" />
+                <div class="share-modal-body">
+                    <div class="modal-form-group">
+                        <label for="modalNewFileName"><i class="fa-solid fa-tag"></i> New File Name</label>
+                        <input type="text" id="modalNewFileName" name="newFileName" class="modal-input" placeholder="Enter new file name..." required />
+                    </div>
+                </div>
+                <div class="share-modal-footer">
+                    <button type="button" class="modal-cancel-btn" onclick="closeRenameModal()">Cancel</button>
+                    <button type="submit" class="modal-submit-btn">
+                        <i class="fa-solid fa-check"></i> Save Name
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </body> <!-- סגירת גוף המסמך -->
 </html> <!-- סגירת תגית השורש של המסמך -->
