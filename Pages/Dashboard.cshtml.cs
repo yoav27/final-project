@@ -119,7 +119,7 @@ namespace final_project.Pages // הגדרת מרחב השמות של דפי הפרויקט
             }
             // חישוב מועד פקיעת התוקף במידה ונבחרה גישה לזמן מוגבל
             DateTime? expiresAt = null;
-            if (permission == "limited" && expirationHours.HasValue && expirationHours.Value > 0)
+            if ((permission == "limited_view" || permission == "limited_download") && expirationHours.HasValue && expirationHours.Value > 0) // חישוב תפוגה לשתי אפשרויות הזמן המוגבל
             {
                 expiresAt = DateTime.UtcNow.AddHours(expirationHours.Value); // הוספת מספר השעות שנבחרו
             }

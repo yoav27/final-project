@@ -878,11 +878,18 @@
                 </div> <!-- סגירת תיבת חיפוש -->
             </div> <!-- סגירת צד שמאל עליון -->
             <div class="top-bar-right">
-                <!-- תגית מזהה משתמש מחובר -->
+                <!-- תגית מזהה משתמש מחובר (שם משתמש + אימייל) -->
                 <div class="user-profile-badge">
+                    <!-- מעטפת תגית הפרופיל העליונה -->
                     <div class="user-avatar-circle">
+                        <!-- עיגול ראשי התיבות של המשתמש -->
                         @Model.UserInitials <!-- ראשי תיבות של המשתמש מחושבות מהאימייל -->
                     </div> <!-- סגירת אווטאר -->
+                    @if (!string.IsNullOrEmpty(Model.CurrentUsername)) @* בדיקה האם קיים שם משתמש להצגה *@
+                    { @* פתיחת בלוק הצגת שם המשתמש *@
+                    <span style="font-size: 12px; font-weight: 700; color: #c48a00;">@Model.CurrentUsername</span>  <!-- הצגת שם המשתמש בזהב מודגש -->
+                    <span style="color: #dcd7ca; font-size: 12px;">|</span>  <!-- קו הפרדה עדין בין שם המשתמש לאימייל -->
+                    } @* סגירת בלוק הצגת שם המשתמש *@
                     <span class="user-email-text">@Model.UserEmail</span> <!-- אימייל המשתמש המחובר מה-Session -->
                 </div> <!-- סגירת תגית פרופיל -->
                 <!-- כפתור התנתקות והחזרה לדף ההתחברות -->
@@ -1097,15 +1104,14 @@
                 closeShareModal();
             }
         }
-        function toggleExpirationField() {
-            // הצגת שדה משך הזמן רק אם נבחר זמן מוגבל
-            const permissionSelect = document.getElementById('sharePermission');
-            const expGroup = document.getElementById('expirationFieldGroup');
-            if (permissionSelect.value === 'limited') {
-                expGroup.style.display = 'flex';
-            } else {
-                expGroup.style.display = 'none';
-            }
+        function toggleExpirationField() { // הצגת שדה משך הזמן רק באפשרויות של זמן מוגבל
+            const permissionSelect = document.getElementById('sharePermission'); // שליפת הרשאה שנבחרה
+            const expGroup = document.getElementById('expirationFieldGroup'); // איתור בלוק בחירת השעות
+            if (permissionSelect.value === 'limited_view' || permissionSelect.value === 'limited_download') { // בדיקה אם נבחר שיתוף מוגבל בזמן
+                expGroup.style.display = 'flex'; // הצגת שדה הזמן
+            } else { // עבור גישה קבועה ללא תפוגה
+                expGroup.style.display = 'none'; // הסתרת שדה הזמן
+            } // סגירת תנאי הבדיקה
         }
         function openRenameModal() { // פונקציה לפתיחת חלונית שינוי שם
             if (!selectedFileId) return;
@@ -1164,14 +1170,15 @@
                         <label for="shareTargetUser"><i class="fa-solid fa-user"></i> Recipient Username</label>
                         <input type="text" id="shareTargetUser" name="targetUsername" class="modal-input" placeholder="Enter recipient's username" required />
                     </div>
-                    <!-- בחירת רמת הרשאה -->
                     <div class="modal-form-group">
                         <label for="sharePermission"><i class="fa-solid fa-shield-halved"></i> Access Permission</label>
                         <select id="sharePermission" name="permission" class="modal-input" onchange="toggleExpirationField()">
-                            <option value="view">View Only (רק צפייה)</option>
-                            <option value="edit">View & Edit / Download (צפייה ועריכה)</option>
-                            <option value="limited">Time-Limited View (צפייה לזמן מוגבל)</option>
-                        </select>
+                            <!-- פתיחת שדה הזמן בעת בחירת הגבלה -->
+                            <option value="view">View Only (רק צפייה)</option> <!-- צפייה בלבד ללא הורדה -->
+                            <option value="download">View &amp; Download (צפייה והורדה)</option> <!-- צפייה והורדה ללא הגבלת זמן -->
+                            <option value="limited_view">Time-Limited View (צפייה לזמן מוגבל)</option> <!-- צפייה בלבד לזמן מוגבל -->
+                            <option value="limited_download">Time-Limited View &amp; Download (צפייה והורדה לזמן מוגבל)</option> <!-- צפייה והורדה לזמן מוגבל -->
+                        </select> <!-- סגירת תיבת בחירת ההרשאות -->
                     </div>
                     <!-- שדה תוקף (מוסתר כברירת מחדל ונפתח רק בבחירת זמן מוגבל) -->
                     <div id="expirationFieldGroup" class="modal-form-group" style="display: none;">
@@ -1226,4 +1233,4 @@
         </div>
     </div>
 </body> <!-- סגירת גוף המסמך -->
-</html> <!-- סגירת תגית השורש של המסמך -->
+</html>

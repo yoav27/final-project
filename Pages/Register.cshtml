@@ -1,44 +1,47 @@
 ﻿@page
+@* קישור התצוגה למחלקת הלוגיקה השרתית RegisterModel *@
 @model final_project.Pages.RegisterModel
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = "Register"; // הגדרת כותרת הדף
     Layout = null; /* מנתק את העמוד מה-Layout הדיפולטיבי */
 }
-
 <!DOCTYPE html>
+ <!-- הצהרת תקן HTML5 לדפדפן -->
 <html lang="en">
+ <!-- תגית השורש והגדרת שפת המסמך -->
 <head>
+    <!-- פתיחת אזור ההגדרות הטכניות והעיצוב -->
     <meta charset="UTF-8"> <!-- הגדרת קידוד תווים -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- התאמה למכשירים ניידים -->
     <title>Register</title> <!-- כותרת הכרטיסייה בדפדפן -->
-    <!-- טעינת ספריית האייקונים Font Awesome עבור העין בסיסמה ואייקוני המותג -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <!-- טעינת ספריית האייקונים Font Awesome עבור העין בסיסמה, אייקוני המותג וכפתור המידע -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <!-- טעינת ספריית האייקונים -->
     <style>
+        /* פתיחת בלוק הגדרות העיצוב CSS */
         /* איפוס הגדרות ברירת מחדל */
-        * {
+        * { /* בחירת כל האלמנטים בדף */
             box-sizing: border-box; /* הכללת פדינג בחישוב הרוחב */
             margin: 0; /* ביטול מרווחים חיצוניים */
             padding: 0; /* ביטול מרווחים פנימיים */
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* פונט מודרני */
         }
-
+        /* סגירת הגדרת כל האלמנטים */
         /* עיצוב גוף העמוד */
-        body {
+        body { /* עיצוב body */
             background-color: #ffffff; /* רקע לבן */
             min-height: 100vh; /* גובה מלא */
             overflow-x: hidden; /* מניעת פס גלילה אופקי */
         }
-
+        /* סגירת עיצוב body */
         /* מעטפת ראשית שמחלקת את המסך לשניים */
-        .split-container {
+        .split-container { /* מיכל המסך המפוצל */
             display: flex; /* תצוגה גמישה בשתי עמודות */
             width: 100vw; /* רוחב מלא */
             min-height: 100vh; /* גובה מלא */
         }
-
+        /* סגירת split-container */
         /* צד שמאל: המותג הצהוב (50%) */
-        .left-side {
+        .left-side { /* עמודה שמאלית ממותגת */
             width: 50%; /* חצי מסך */
             flex: 0 0 50%; /* מניעת שינוי רוחב */
             background: linear-gradient(135deg, #e3b02b 0%, #c48a00 100%); /* מפל צבעים צהוב-תיקייה */
@@ -50,55 +53,55 @@
             padding: 60px; /* מרווח פנימי */
             text-align: center; /* יישור טקסט למרכז */
         }
-
+        /* סגירת left-side */
         /* מעטפת התוכן בצד שמאל */
-        .left-content {
+        .left-content { /* בלוק התוכן המרכזי בצד שמאל */
             max-width: 480px; /* הגבלת רוחב */
         }
-
+        /* סגירת left-content */
         /* אייקון התיקייה הראשי */
-        .hero-icon {
+        .hero-icon { /* אייקון תיקייה גדול */
             font-size: 100px; /* גודל האייקון */
             margin-bottom: 30px; /* מרווח תחתון */
             color: #ffffff; /* צבע לבן */
             filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15)); /* צל רך */
         }
-
+        /* סגירת hero-icon */
         /* כותרת ראשית בצד שמאל */
-        .hero-title {
+        .hero-title { /* כותרת ראשית בצד המותג */
             font-size: 38px; /* גודל פונט */
             font-weight: 700; /* מודגש */
             line-height: 1.2; /* מרווח שורות */
             margin-bottom: 20px; /* מרווח תחתון */
         }
-
+        /* סגירת hero-title */
         /* תיאור בצד שמאל */
-        .hero-description {
+        .hero-description { /* פסקת תיאור קצרה */
             font-size: 18px; /* גודל פונט */
             line-height: 1.6; /* מרווח שורות */
             opacity: 0.95; /* שקיפות קלה */
             margin-bottom: 40px; /* מרווח תחתון */
         }
-
+        /* סגירת hero-description */
         /* רשימת האייקונים בתחתית צד שמאל */
-        .features-list {
+        .features-list { /* שורת יתרונות המערכת */
             display: flex; /* סידור אופקי */
             gap: 20px; /* רווח בין פריטים */
             justify-content: center; /* יישור למרכז */
             border-top: 1px solid rgba(255, 255, 255, 0.3); /* קו הפרדה עליון */
             padding-top: 30px; /* מרווח עליון */
         }
-
+        /* סגירת features-list */
         /* פריט ברשימת האייקונים */
-        .feature-item {
+        .feature-item { /* פריט בודד בשורת היתרונות */
             font-size: 14px; /* גודל פונט */
             display: flex; /* סידור אופקי */
             align-items: center; /* יישור למרכז */
             gap: 8px; /* רווח פנימי */
         }
-
+        /* סגירת feature-item */
         /* צד ימין: טופס ההרשמה (50%) */
-        .right-side {
+        .right-side { /* עמודה ימנית לטופס */
             width: 50%; /* חצי מסך */
             flex: 0 0 50%; /* מניעת שינוי רוחב */
             display: flex; /* יישור מרכזי */
@@ -108,52 +111,72 @@
             padding: 40px; /* מרווח פנימי */
             background-color: #ffffff; /* רקע לבן */
         }
-
+        /* סגירת right-side */
         /* קופסת הטופס המרכזית */
-        .login-box {
+        .login-box { /* מעטפת הטופס */
             width: 100%; /* רוחב מלא במעטפת */
-            max-width: 380px; /* הגבלת רוחב לטופס */
+            max-width: 390px; /* הגבלת רוחב לטופס */
         }
-
+        /* סגירת login-box */
         /* כותרת Welcome צהובה */
-        .welcome-title {
+        .welcome-title { /* כותרת עליונה צהובה */
             font-size: 40px; /* גודל גופן */
             font-weight: 700; /* מודגש */
-            color: #e3b02b; /* צהוב मמותג */
+            color: #e3b02b; /* צהוב ממותג */
             margin-bottom: 8px; /* מרווח תחתון */
         }
-
+        /* סגירת welcome-title */
         /* כותרת משנה Sign Up */
-        .login-subtitle {
+        .login-subtitle { /* כותרת משנה */
             font-size: 22px; /* גודל פונט */
-            margin-bottom: 25px; /* מרווח תחתון לשדות */
+            margin-bottom: 22px; /* מרווח תחתון לשדות */
             color: #3d3b36; /* אפור כהה */
         }
-
+        /* סגירת login-subtitle */
         /* קבוצת שדה בטופס */
-        .form-group {
-            margin-bottom: 16px; /* מרווח מצומצם בין השדות כדי להכיל 4 שדות בקלות */
+        .form-group { /* מעטפת שדה בודד */
+            margin-bottom: 16px; /* מרווח מצומצם בין השדות */
             text-align: left; /* יישור לשמאל */
         }
-
+            /* סגירת form-group */
             /* תגיות הלייבל מעל השדות */
-            .form-group label {
+            .form-group label { /* תווית שדה קלט */
                 display: block; /* הצגה כבלוק */
                 font-size: 14px; /* גודל פונט */
                 font-weight: 600; /* חצי מודגש */
                 margin-bottom: 6px; /* מרווח תחתון לשדה */
                 color: #4a4744; /* צבע אפור אצילי */
             }
-
+        /* סגירת label */
+        /* כפתור פתיחת חלונית דרישות הסיסמה */
+        .btn-info-rules { /* כפתור פתיחת חלונית החוקים */
+            background: none; /* ללא רקע */
+            border: none; /* ללא מסגרת */
+            color: #c48a00; /* צבע זהב כהה */
+            font-size: 13px; /* גודל גופן */
+            font-weight: 600; /* עובי מודגש */
+            cursor: pointer; /* סמן לחיץ */
+            display: inline-flex; /* סידור אייקון וטקסט בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 5px; /* רווח בין האייקון לטקסט */
+            padding: 3px 6px; /* ריווח פנימי עדין */
+            border-radius: 6px; /* פינות מעוגלות */
+            transition: background-color 0.15s; /* מעבר צבע חלק */
+        }
+            /* סגירת btn-info-rules */
+            .btn-info-rules:hover { /* מעבר עכבר על כפתור המידע */
+                background-color: #fbf6e8; /* רקע צהבהב בהיר במעבר עכבר */
+            }
+        /* סגירת hover */
         /* מעטפת השדה והעין */
-        .input-wrapper {
+        .input-wrapper { /* מיכל יחסי לשדה סיסמה וכפתור העין */
             position: relative; /* מיקום יחסי עבור כפתור העין */
             display: flex; /* יישור אופקי */
             align-items: center; /* יישור אנכי */
         }
-
+        /* סגירת input-wrapper */
         /* תיבות הקלט */
-        .form-control {
+        .form-control { /* עיצוב שדות הטקסט */
             width: 100%; /* רוחב מלא */
             padding: 11px 14px; /* מרווח פנימי להקלדה */
             padding-right: 40px; /* מקום שמור לעין בצד ימין */
@@ -164,15 +187,15 @@
             background-color: #ffffff; /* רקע לבן */
             transition: border-color 0.2s, box-shadow 0.2s; /* מעבר חלק בפוקוס */
         }
-
+            /* סגירת form-control */
             /* העצמת שדה בזמן הקלדה */
-            .form-control:focus {
+            .form-control:focus { /* אפקט פוקוס זהוב */
                 border-color: #e3b02b; /* גבול צהוב */
                 box-shadow: 0 0 0 3px rgba(227, 176, 43, 0.2); /* הילה צהובה עדינה */
             }
-
+        /* סגירת focus */
         /* כפתור העין לסיסמה */
-        .toggle-password {
+        .toggle-password { /* כפתור הצגה/הסתרה של הסיסמה */
             position: absolute; /* מיקום מוחלט בתיבה */
             right: 12px; /* מיקום מימין */
             background: none; /* ללא רקע */
@@ -181,14 +204,51 @@
             color: #d99b00; /* צבע צהוב לאייקון */
             font-size: 16px; /* גודל האייקון */
             display: flex; /* יישור מרכזי */
-            align-items: center;
-            justify-content: center;
+            align-items: center; /* מרכוז אנכי */
+            justify-content: center; /* מרכוז אופקי */
         }
-
+        /* סגירת toggle-password */
+        /* רשימת דרישות סיסמה חיה מתחת לשדה הסיסמה */
+        .password-rules-box { /* קופסת דרישות הסיסמה החיות */
+            margin-top: 8px; /* רווח מתחת לכפתור Password Rules */
+            background-color: #faf9f6; /* רקע שמנת עדין */
+            border: 1px solid #ece6d5; /* מסגרת עדינה */
+            border-radius: 8px; /* פינות מעוגלות */
+            padding: 10px 12px; /* ריווח פנימי */
+            direction: rtl; /* כיווניות מימין לשמאל */
+            text-align: right; /* יישור לימין */
+        }
+        /* סגירת password-rules-box */
+        .password-rules-list { /* רשימת הדרישות בתוך התיבה */
+            list-style: none; /* ביטול נקודות רשימה */
+            display: flex; /* סידור גמיש */
+            flex-direction: column; /* פריטים זה מתחת לזה */
+            gap: 5px; /* רווח בין דרישה לדרישה */
+        }
+        /* סגירת password-rules-list */
+        .rule-item { /* שורת דרישה בודדת ברשימה */
+            font-size: 12px; /* גודל גופן קטן וקריא */
+            color: #7d776b; /* צבע ניטרלי לפני מילוי */
+            display: flex; /* סידור אייקון וטקסט בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 7px; /* רווח בין האייקון לטקסט */
+            transition: color 0.15s; /* מעבר צבע חלק */
+        }
+            /* סגירת rule-item */
+            .rule-item.valid { /* מצב כאשר הדרישה מתקיימת */
+                color: #198754; /* ירוק כשהדרישה מתקיימת */
+                font-weight: 600; /* הדגשה קלה */
+            }
+            /* סגירת valid */
+            .rule-item.invalid { /* מצב שגיאה כאשר הוזן תו אסור */
+                color: #d93025; /* אדום כשהוזן תו אסור */
+                font-weight: 600; /* הדגשה קלה */
+            }
+        /* סגירת invalid */
         /* כפתור Submit ראשי להרשמה */
-        .btn-submit {
+        .btn-submit { /* כפתור יצירת החשבון */
             width: 100%; /* רוחב מלא */
-            background-color: #e3b02b; /* צהוב मמותג */
+            background-color: #e3b02b; /* צהוב ממותג */
             color: #ffffff; /* טקסט לבן */
             border: none; /* ללא מסגרת */
             border-radius: 8px; /* פינות מעוגלות */
@@ -199,170 +259,348 @@
             margin-top: 10px; /* מרווח עליון מהשדות */
             transition: background-color 0.2s, transform 0.1s; /* אפקט לחיצה */
         }
-
+            /* סגירת btn-submit */
             /* אפקט רחף לכפתור */
-            .btn-submit:hover {
+            .btn-submit:hover { /* מעבר עכבר על כפתור ההרשמה */
                 background-color: #c48a00; /* צהוב כהה יותר */
             }
-
+            /* סגירת hover */
             /* אפקט לחיצה לכפתור */
-            .btn-submit:active {
+            .btn-submit:active { /* לחיצה על הכפתור */
                 transform: scale(0.99); /* כיווץ מיקרוסקופי בלחיצה */
             }
-
+        /* סגירת active */
         /* טקסט וקישור חזרה להתחברות */
-        .signup-text {
+        .signup-text { /* שורת הקישור לעמוד ההתחברות */
             margin-top: 20px; /* מרווח עליון מהכפתור */
             text-align: center; /* יישור למרכז */
             font-size: 14px; /* גודל פונט */
             color: #666059; /* צבע אפור */
         }
-
+            /* סגירת signup-text */
             /* קישור ה-Log in */
-            .signup-text a {
+            .signup-text a { /* קישור המעבר להתחברות */
                 color: #d99b00; /* צבע צהוב */
                 text-decoration: none; /* ביטול קו תחתון */
                 font-weight: 600; /* חצי מודגש */
             }
-
+                /* סגירת קישור */
                 /* קו תחתון ברחף על הקישור */
-                .signup-text a:hover {
-                    text-decoration: underline;
+                .signup-text a:hover { /* מעבר עכבר על הקישור */
+                    text-decoration: underline; /* הצגת קו תחתון */
                 }
-
+        /* סגירת hover */
         /* הודעת שגיאה באדום במידה וההרשמה נכשלה */
-        .error-message {
+        .error-message { /* תיבת הודעת השגיאה */
+            background-color: #fff2f2; /* רקע אדמדם בהיר */
             color: #d93025; /* צבע אדום */
-            margin-bottom: 15px; /* מרווח תחתון */
+            border: 1px solid #f5c2c7; /* מסגרת אדומה */
+            border-radius: 8px; /* פינות מעוגלות */
+            padding: 10px 12px; /* ריווח פנימי */
+            margin-bottom: 16px; /* מרווח תחתון */
             font-size: 14px; /* גודל פונט */
             font-weight: bold; /* מודגש */
             text-align: center; /* יישור למרכז */
+            direction: rtl; /* כיווניות תקינה לעברית */
         }
-
+        /* סגירת error-message */
+        /* חלונית קופצת (Modal) לדרישות הסיסמה - עיצוב לבן וזהב */
+        .rules-modal-overlay { /* שכבת הרקע הכהה של החלונית */
+            position: fixed; /* קיבוע על כל המסך */
+            inset: 0; /* פריסה לכל הקצוות */
+            background-color: rgba(30, 25, 15, 0.45); /* רקע חצי-שקוף */
+            backdrop-filter: blur(4px); /* טשטוש רקע עדין */
+            display: none; /* מוסתר כברירת מחדל */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: center; /* מרכוז אופקי */
+            padding: 20px; /* מרווח שוליים */
+            z-index: 9999; /* מעל כל האלמנטים */
+        }
+            /* סגירת rules-modal-overlay */
+            .rules-modal-overlay.open { /* מחלקה לפתיחת החלונית */
+                display: flex; /* הצגה במרכז המסך */
+            }
+        /* סגירת open */
+        .rules-modal-card { /* כרטיסיית החלונית הלבנה */
+            background-color: #ffffff; /* רקע לבן */
+            width: 100%; /* רוחב גמיש */
+            max-width: 440px; /* רוחב מקסימלי */
+            border-radius: 16px; /* פינות מעוגלות */
+            padding: 32px 28px; /* ריווח פנימי */
+            box-shadow: 0 16px 40px rgba(196, 138, 0, 0.18); /* הצללה זהובה רכה */
+            border: 1px solid #ece6d5; /* מסגרת עדינה */
+            direction: rtl; /* כיווניות מימין לשמאל */
+            text-align: center; /* יישור כותרת למרכז */
+        }
+        /* סגירת rules-modal-card */
+        .rules-modal-icon { /* עיגול אייקון ה-i בחלונית */
+            width: 64px; /* רוחב העיגול */
+            height: 64px; /* גובה העיגול */
+            border-radius: 50%; /* צורת עיגול */
+            border: 3px solid #e3b02b; /* מסגרת זהובה */
+            color: #c48a00; /* צבע האות i */
+            font-size: 28px; /* גודל האות */
+            font-weight: 700; /* עובי מודגש */
+            display: flex; /* סידור למרכוז */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: center; /* מרכוז אופקי */
+            margin: 0 auto 18px auto; /* מרכוז העיגול ורווח תחתון */
+            background-color: #fdf8ea; /* רקע שמנת-זהוב עדין */
+        }
+        /* סגירת rules-modal-icon */
+        .rules-modal-title { /* כותרת ראשית בחלונית */
+            font-size: 22px; /* גודל גופן */
+            font-weight: 700; /* מודגש */
+            color: #3d3b36; /* צבע כהה */
+            margin-bottom: 10px; /* רווח תחתון */
+            line-height: 1.3; /* מרווח שורות */
+        }
+        /* סגירת rules-modal-title */
+        .rules-modal-subtitle { /* טקסט ההסבר שמתחת לכותרת */
+            font-size: 13.5px; /* גודל גופן */
+            color: #6a6458; /* צבע אפור-חום */
+            line-height: 1.6; /* מרווח שורות */
+            margin-bottom: 18px; /* רווח תחתון */
+        }
+        /* סגירת rules-modal-subtitle */
+        .rules-modal-list { /* רשימת כללי הסיסמה בחלונית */
+            text-align: right; /* יישור לימין */
+            padding-right: 18px; /* הזחה לתבליטים */
+            display: flex; /* סידור גמיש */
+            flex-direction: column; /* פריטים זה מתחת לזה */
+            gap: 8px; /* רווח בין השורות */
+            font-size: 14px; /* גודל גופן */
+            color: #3d3b36; /* צבע טקסט */
+            margin-bottom: 24px; /* רווח מעל הכפתור */
+        }
+        /* סגירת rules-modal-list */
+        .btn-close-rules { /* כפתור סגירת החלונית */
+            background: linear-gradient(135deg, #e3b02b 0%, #c48a00 100%); /* צבע זהב ממותג */
+            color: #ffffff; /* טקסט לבן */
+            border: none; /* ללא מסגרת */
+            border-radius: 8px; /* פינות מעוגלות */
+            padding: 11px 28px; /* ריווח פנימי */
+            font-size: 15px; /* גודל גופן */
+            font-weight: 600; /* מודגש */
+            cursor: pointer; /* סמן לחיץ */
+            box-shadow: 0 4px 12px rgba(227, 176, 43, 0.3); /* הצללה זהובה */
+        }
+            /* סגירת btn-close-rules */
+            .btn-close-rules:hover { /* מעבר עכבר על כפתור הסגירה */
+                opacity: 0.95; /* שקיפות קלה */
+            }
+        /* סגירת hover */
         /* העלמת עין ברירת המחדל של הדפדפן */
-        input[type="password"]::-ms-reveal,
-        input[type="password"]::-ms-clear {
-            display: none;
+        input[type="password"]::-ms-reveal, /* הסתרת אייקון עין מובנה של Edge */
+        input[type="password"]::-ms-clear { /* הסתרת כפתור ניקוי מובנה */
+            display: none; /* הסתרה */
         }
-
+        /* סגירת הסתרת אייקוני דפדפן */
         /* התאמה מלאה למסכי מובייל */
-        @@media (max-width: 850px) {
-            .split-container {
-                display: block !important;
+        @@media (max-width: 850px) { /* התאמה למסכים צרים */
+            .split-container { /* מעטפת במובייל */
+                display: block !important; /* הצגה בעמודה אחת */
             }
-
-            .left-side, .right-side {
-                width: 100% !important;
-                max-width: 100% !important;
-                flex: 0 0 100% !important;
+            /* סגירת split-container במובייל */
+            .left-side, .right-side { /* שני הצדדים במובייל */
+                width: 100% !important; /* רוחב מלא */
+                max-width: 100% !important; /* ביטול מגבלת רוחב */
+                flex: 0 0 100% !important; /* תפיסת 100% רוחב */
             }
-
-            .left-side {
-                padding: 40px 20px !important;
+            /* סגירת צדדים במובייל */
+            .left-side { /* צד שמאל במובייל */
+                padding: 40px 20px !important; /* התאמת ריווח */
             }
-
-            .right-side {
-                padding: 40px 20px !important;
+            /* סגירת left-side במובייל */
+            .right-side { /* צד ימין במובייל */
+                padding: 40px 20px !important; /* התאמת ריווח */
             }
+            /* סגירת right-side במובייל */
         }
-    </style>
-</head>
+        /* סגירת media query */
+    </style> <!-- סגירת בלוק העיצוב -->
+</head> <!-- סגירת אזור head -->
 <body>
-
-    <!-- מעטפת הראשית החוצה את המסך -->
+    <!-- פתיחת גוף המסמך -->
     <div class="split-container">
-
-        <!-- צד שמאל: מותג ויזואלי (50%) -->
+        <!-- מיכל ראשי למסך המפוצל -->
+        <!-- צד שמאל: המותג הצהוב (50%) -->
         <div class="left-side">
+            <!-- צד שמאל זהב -->
             <div class="left-content">
-                <i class="fa-solid fa-folder-open hero-icon"></i> <!-- אייקון תיקייה -->
-                <h1 class="hero-title">Fast & Secure File Sharing</h1> <!-- כותרת מותג -->
+                <!-- תוכן המותג -->
+                <i class="fa-solid fa-folder-open hero-icon"></i> <!-- אייקון תיקייה גדול -->
+                <h1 class="hero-title">Fast &amp; Secure File Sharing</h1> <!-- כותרת מותג -->
                 <p class="hero-description">Manage, store, and share your files effortlessly anywhere, anytime.</p> <!-- תיאור -->
                 <div class="features-list">
-                    <!-- אייקונים נלווים -->
-                    <div class="feature-item"><i class="fa-solid fa-shield-halved"></i> Secure</div>
-                    <div class="feature-item"><i class="fa-solid fa-bolt"></i> Fast Upload</div>
-                    <div class="feature-item"><i class="fa-solid fa-cloud"></i> Cloud Storage</div>
-                </div>
-            </div>
-        </div>
-
+                    <!-- שורת יתרונות -->
+                    <div class="feature-item"><i class="fa-solid fa-shield-halved"></i> Secure</div> <!-- אייקון אבטחה -->
+                    <div class="feature-item"><i class="fa-solid fa-bolt"></i> Fast Upload</div> <!-- אייקון מהירות -->
+                    <div class="feature-item"><i class="fa-solid fa-cloud"></i> Cloud Storage</div> <!-- אייקון ענן -->
+                </div> <!-- סגירת features-list -->
+            </div> <!-- סגירת left-content -->
+        </div> <!-- סגירת left-side -->
         <!-- צד ימין: טופס ההרשמה (50%) -->
         <div class="right-side">
+            <!-- צד ימין טופס -->
             <div class="login-box">
+                <!-- קופסת ההרשמה -->
                 <h1 class="welcome-title">Create an Account</h1> <!-- כותרת -->
                 <h2 class="login-subtitle">Sign Up</h2> <!-- כותרת משנה להרשמה -->
                 <!-- הצגת הודעת שגיאה אם הוחזרה מ-C# -->
-                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
-                {
-                    <div class="error-message">@Model.ErrorMessage</div>
-                }
-
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage)) @* בדיקה אם קיימת שגיאה להצגה *@
+                { @* פתיחת בלוק הצגת שגיאה *@
+                <div class="error-message">@Model.ErrorMessage</div>  <!-- הצגת הודעת השגיאה למשתמש -->
+                } @* סגירת בלוק השגיאה *@
                 <!-- טופס ההרשמה שנשלח אל C# -->
                 <form method="post">
-
+                    <!-- שליחת הנתונים ב-POST למתודת OnPost -->
                     <!-- שדה 1: Full Name -->
                     <div class="form-group">
+                        <!-- קבוצת שדה שם מלא -->
                         <label for="fullName">Full Name</label> <!-- תגית שם מלא -->
                         <input type="text" asp-for="FullName" id="fullName" class="form-control" placeholder="Enter your full name" required /> <!-- תיבת טקסט לשם מלא -->
-                    </div>
-
+                    </div> <!-- סגירת שדה שם מלא -->
                     <!-- שדה 2: Username -->
                     <div class="form-group">
+                        <!-- קבוצת שדה שם משתמש -->
                         <label for="username">Username</label> <!-- תגית שם משתמש -->
-                        <input type="text" asp-for="Username" id="username" class="form-control" placeholder="Choose a username" required /> <!-- תיבת טקסט לשם משתמש -->
-                    </div>
-
+                        <input type="text" asp-for="Username" id="username" class="form-control" placeholder="Choose a unique username" required /> <!-- תיבת טקסט לשם משתמש -->
+                    </div> <!-- סגירת שדה שם משתמש -->
                     <!-- שדה 3: Email -->
                     <div class="form-group">
+                        <!-- קבוצת שדה אימייל -->
                         <label for="email">Email</label> <!-- תגית אימייל -->
                         <input type="email" asp-for="Email" id="email" class="form-control" placeholder="Enter your email" required /> <!-- תיבת טקסט לאימייל -->
-                    </div>
-
-                    <!-- שדה 4: Password -->
+                    </div> <!-- סגירת שדה אימייל -->
+                    <!-- שדה 4: Password + כפתור מידע מתחת לשדה + בדיקה חיה -->
                     <div class="form-group">
+                        <!-- קבוצת שדה סיסמה -->
                         <label for="password">Password</label> <!-- תגית סיסמה -->
                         <div class="input-wrapper">
+                            <!-- מעטפת תיבת הסיסמה וכפתור העין -->
                             <input type="password" asp-for="Password" id="password" class="form-control" placeholder="Create a password" required /> <!-- תיבת טקסט לסיסמה -->
                             <button type="button" class="toggle-password" id="togglePasswordBtn">
-                                <!-- כפתור עין -->
+                                <!-- כפתור הצגה/הסתרה -->
                                 <i class="fa-regular fa-eye" id="toggleIcon"></i> <!-- אייקון העין -->
-                            </button>
-                        </div>
-                    </div>
-
+                            </button> <!-- סגירת כפתור העין -->
+                        </div> <!-- סגירת input-wrapper -->
+                        <!-- כפתור פתיחת חלונית דרישות הסיסמה מתחת לשדה -->
+                        <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
+                            <!-- יישור הכפתור לימין מתחת לשדה -->
+                            <button type="button" class="btn-info-rules" onclick="openRulesModal()">
+                                <!-- כפתור פתיחת ההסבר -->
+                                <i class="fa-solid fa-circle-info"></i> Password Rules <!-- אייקון וטקסט הכפתור -->
+                            </button> <!-- סגירת כפתור המידע -->
+                        </div> <!-- סגירת מעטפת היישור -->
+                        <!-- רשימת דרישות סיסמה חיה בזמן אמת -->
+                        <div class="password-rules-box">
+                            <!-- קופסת רשימת הדרישות -->
+                            <ul class="password-rules-list">
+                                <!-- רשימת הכללים -->
+                                <li id="rule-length" class="rule-item">
+                                    <!-- כלל 1: אורך מינימלי -->
+                                    <i class="fa-regular fa-circle"></i> <!-- אייקון סטטוס הכלל -->
+                                    <span>6 תווים ומעלה</span> <!-- טקסט הכלל -->
+                                </li> <!-- סגירת כלל 1 -->
+                                <li id="rule-upper" class="rule-item">
+                                    <!-- כלל 2: אות גדולה -->
+                                    <i class="fa-regular fa-circle"></i> <!-- אייקון סטטוס הכלל -->
+                                    <span>אות גדולה אחת לפחות באנגלית (A-Z)</span> <!-- טקסט הכלל -->
+                                </li> <!-- סגירת כלל 2 -->
+                                <li id="rule-special" class="rule-item">
+                                    <!-- כלל 3: סימן מיוחד -->
+                                    <i class="fa-regular fa-circle"></i> <!-- אייקון סטטוס הכלל -->
+                                    <span>סימן מיוחד אחד לפחות (כגון ! @@ # $ ? % *)</span> <!-- טקסט הכלל -->
+                                </li> <!-- סגירת כלל 3 -->
+                                <li id="rule-pipe" class="rule-item">
+                                    <!-- כלל 4: איסור קו מפריד -->
+                                    <i class="fa-regular fa-circle"></i> <!-- אייקון סטטוס הכלל -->
+                                    <span>ללא שימוש בתו | (קו מפריד)</span> <!-- טקסט הכלל -->
+                                </li> <!-- סגירת כלל 4 -->
+                            </ul> <!-- סגירת רשימת הכללים -->
+                        </div> <!-- סגירת קופסת רשימת הדרישות -->
+                    </div> <!-- סגירת שדה סיסמה -->
                     <!-- כפתור הרשמה ראשי -->
                     <button type="submit" class="btn-submit">Sign Up</button> <!-- כפתור יצירת חשבון -->
                     <!-- קישור מעבר חזרה לעמוד ההתחברות -->
                     <p class="signup-text">
+                        <!-- טקסט למשתמש קיים -->
                         Already have an account? <a asp-page="/Index">Log in</a> <!-- מעביר חזרה ל-Index.cshtml -->
-                    </p>
-
-                </form>
-
+                    </p> <!-- סגירת פסקת המעבר -->
+                </form> <!-- סגירת טופס ההרשמה -->
             </div> <!-- סגירת login-box -->
         </div> <!-- סגירת right-side -->
-
     </div> <!-- סגירת split-container -->
-    <!-- סקריפט JavaScript להפעלת כפתור העין בשדה הסיסמה -->
+    <!-- חלונית הסבר לדרישות הסיסמה (נפתחת בלחיצה על Password Rules) -->
+    <div id="rulesModalOverlay" class="rules-modal-overlay" onclick="if (event.target.id === 'rulesModalOverlay') closeRulesModal();">
+        <!-- רקע החלונית הנסגר בלחיצה מחוצה לה -->
+        <div class="rules-modal-card">
+            <!-- כרטיסיית ההסבר הלבנה -->
+            <div class="rules-modal-icon">i</div> <!-- אייקון מידע עגול -->
+            <h3 class="rules-modal-title">דרישות לבחירת סיסמה תקנית ומאובטחת</h3> <!-- כותרת החלונית -->
+            <p class="rules-modal-subtitle">
+                <!-- הסבר למשתמש -->
+                דרישות אלו נועדו להגן על החשבון שלך מפני פריצות וניסיונות גישה לא מורשים, סיסמה מורכבת מבטיחה שהמידע שלך יישאר מאובטח
+            </p> <!-- סגירת פסקת ההסבר -->
+            <ul class="rules-modal-list">
+                <!-- רשימת התנאים -->
+                <li>הסיסמה חייבת להכיל 6 תווים ומעלה</li> <!-- דרישת אורך -->
+                <li>חובה לבצע שילוב של אות גדולה אחת לפחות באנגלית (A-Z)</li> <!-- דרישת אות גדולה -->
+                <li>דרישת חובה לסימן מיוחד אחד לפחות (כגון ! @@ # $ ? % *)</li> <!-- דרישת סימן מיוחד -->
+                <li>חל איסור על שימוש בתו | (קו מפריד)</li> <!-- דרישת איסור קו מפריד -->
+            </ul> <!-- סגירת הרשימה -->
+            <button type="button" class="btn-close-rules" onclick="closeRulesModal()">חזרה להרשמה</button> <!-- כפתור סגירת החלונית -->
+        </div> <!-- סגירת כרטיסיית ההסבר -->
+    </div> <!-- סגירת חלונית ההסבר -->
+    <!-- סקריפט JavaScript להפעלת כפתור העין, החלונית ובדיקה חיה של תנאי הסיסמה -->
     <script>
-        const passwordInput = document.getElementById('password');
-        const togglePasswordBtn = document.getElementById('togglePasswordBtn');
-        const toggleIcon = document.getElementById('toggleIcon');
-
-        togglePasswordBtn.addEventListener('click', function () {
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-
-            if (type === 'text') {
-                toggleIcon.classList.remove('fa-eye');
-                toggleIcon.classList.add('fa-eye-slash');
-            } else {
-                toggleIcon.classList.remove('fa-eye-slash');
-                toggleIcon.classList.add('fa-eye');
-            }
-        });
-    </script>
-
-</body>
+    // פתיחת בלוק JavaScript
+        const passwordInput = document.getElementById('password'); // איתור שדה קלט הסיסמה
+        const togglePasswordBtn = document.getElementById('togglePasswordBtn'); // איתור כפתור העין
+        const toggleIcon = document.getElementById('toggleIcon'); // איתור אייקון העין
+        togglePasswordBtn.addEventListener('click', function () { // האזנה ללחיצה על כפתור העין
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password'; // החלפת סוג השדה בין מוסתר לגלוי
+            passwordInput.setAttribute('type', type); // עדכון סוג השדה ב-HTML
+            if (type === 'text') { // אם הסיסמה מוצגת כעת
+                toggleIcon.classList.remove('fa-eye'); // הסרת עין פתוחה
+                toggleIcon.classList.add('fa-eye-slash'); // הצגת עין חצויה
+            } else { // אם הסיסמה מוסתרת
+                toggleIcon.classList.remove('fa-eye-slash'); // הסרת עין חצויה
+                toggleIcon.classList.add('fa-eye'); // הצגת עין פתוחה
+            } // סגירת תנאי החלפת האייקון
+        }); // סגירת מאזין הלחיצה
+        function updateRuleState(elementId, isValid, isErrorState) { // פונקציית עזר לעדכון צבע ואייקון של כלל ברשימה
+            const el = document.getElementById(elementId); // איתור שורת הכלל לפי מזהה
+            const icon = el.querySelector('i'); // איתור האייקון שבתוך השורה
+            el.classList.remove('valid', 'invalid'); // ניקוי מחלקות מצב קודמות
+            if (isErrorState) { // אם מדובר במצב שגיאה (למשל הקלדת תו |)
+                el.classList.add('invalid'); // סימון השורה באדום
+                icon.className = 'fa-solid fa-circle-xmark'; // הצגת אייקון X אדום
+            } else if (isValid) { // אם הדרישה מתקיימת
+                el.classList.add('valid'); // סימון השורה בירוק
+                icon.className = 'fa-solid fa-circle-check'; // הצגת אייקון וי ירוק
+            } else { // אם הדרישה טרם מולאה
+                icon.className = 'fa-regular fa-circle'; // הצגת עיגול ריק אפור
+            } // סגירת תנאי המצב
+        } // סגירת פונקציית updateRuleState
+        passwordInput.addEventListener('input', function () { // בדיקה חיה בכל הקלדת תו בשדה הסיסמה
+            const val = passwordInput.value; // קריאת הטקסט הנוכחי בשדה הסיסמה
+            const hasMinLength = val.length >= 6; // בדיקת אורך של 6 תווים ומעלה
+            const hasUpper = /[A-Z]/.test(val); // בדיקת קיום אות גדולה באנגלית
+            const hasSpecial = /[^a-zA-Z0-9\u0590-\u05FF\s|]/.test(val); // בדיקת קיום סימן מיוחד כלשהו (כולל ?) שאינו רווח או |
+            const hasPipe = val.includes('|'); // בדיקה אם הוקלד התו האסור |
+            updateRuleState('rule-length', hasMinLength, false); // עדכון כלל האורך
+            updateRuleState('rule-upper', hasUpper, false); // עדכון כלל האות הגדולה
+            updateRuleState('rule-special', hasSpecial, false); // עדכון כלל הסימן המיוחד
+            updateRuleState('rule-pipe', val.length > 0 && !hasPipe, hasPipe); // עדכון כלל איסור הקו המפריד
+        }); // סגירת מאזין ההקלדה
+        function openRulesModal() { // פונקציה לפתיחת חלונית דרישות הסיסמה
+            document.getElementById('rulesModalOverlay').classList.add('open'); // הוספת המחלקה open להצגת החלונית
+        } // סגירת openRulesModal
+        function closeRulesModal() { // פונקציה לסגירת חלונית דרישות הסיסמה
+            document.getElementById('rulesModalOverlay').classList.remove('open'); // הסרת המחלקה open להסתרת החלונית
+        } // סגירת closeRulesModal
+    </script> <!-- סגירת בלוק ה-JavaScript -->
+</body> <!-- סגירת גוף המסמך -->
 </html>

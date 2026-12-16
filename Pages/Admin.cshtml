@@ -1,519 +1,571 @@
 @page
-
-@* חיבור הדף למחלקת ה-Model ב-C# (AdminModel) *@
+@* הגדרת הדף כ-Razor Page עצמאי הניתן לניווט *@
 @model final_project.Pages.AdminModel
-
+@* חיבור הדף למחלקת הלוגיקה AdminModel בשרת *@
 @{
-    // ביטול שימוש ב-Layout הדיפולטי לקבלת עיצוב עצמאי מלא
-    Layout = null;
-    
-    // הגדרת כותרת הדף בלשונית הדפדפן
-    ViewData["Title"] = "לוח בקרה - ניהול";
+    Layout = null; // ביטול תבנית העיצוב הכללית לקבלת עמוד עצמאי מלא
+    ViewData["Title"] = "Admin Panel - SecureShare"; // הגדרת כותרת הדף בלשונית הדפדפן
 }
-
-<!DOCTYPE html>
-@* הגדרת השפה כעברית וכיווניות מימין לשמאל (RTL) *@
-<html lang="he" dir="rtl">
-<head>
-    @* קידוד תווים UTF-8 לתמיכה מלאה בעברית *@
-    <meta charset="utf-8" />
-    
-    @* התאמת הדף למסכים שונים *@
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    @* הצגת כותרת הדף *@
-    <title>@ViewData["Title"]</title>
-    
-    @* טעינת הפונט Rubik מ-Google Fonts *@
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    @* טעינת ספריית האייקונים FontAwesome *@
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
-    <style>
-        /* איפוס גבולות, רווחים וקביעת פונט רוביק לכל האלמנטים בדף */
-        * {
-            box-sizing: border-box; /* הכללת פאדינג וגבולות בחישוב הרוחב של כל אלמנט */
-            font-family: 'Rubik', sans-serif; /* פונט אחיד לכל הרכיבים */
-            margin: 0; /* איפוס מרחקים חיצוניים */
-            padding: 0; /* איפוס מרחקים פנימיים */
-        }
-
-        /* עיצוב גוף הדף הראשי */
-        body {
-            background-color: #f4f5f8; /* צבע רקע אפור-בהיר ורגוע */
-            display: flex; /* סידור אופקי: תפריט צד + תוכן מרכזי */
-            height: 100vh; /* תפיסת כל גובה המסך (100% מתוך גובה החלון) */
-            overflow: hidden; /* מניעת פס גלילה חיצוני כפול */
-        }
-
-        /* ================= עיצוב סרגל צדדי (Sidebar) ================= */
-        .sidebar {
-            width: 250px; /* רוחב קבוע לסרגל הצד */
-            background-color: #1a1a1a; /* רקע שחור-פחם יוקרתי */
-            color: #ffffff; /* צבע טקסט לבן */
-            display: flex; /* סדר אנכי לרכיבי הסרגל */
-            flex-direction: column; /* כיוון מלמעלה למטה */
-            justify-content: space-between; /* פיזור הרווח: תפריט למעלה, פוטר למטה */
-            padding: 20px 0; /* רווח פנימי מעל ומתחת */
-            border-left: 2px solid #ffcc00; /* קו הפרדה צהוב בצד שמאל של התפריט */
-        }
-
-        /* עיצוב לוגו/כותרת המערכת בראש התפריט */
-        .sidebar-brand {
-            font-size: 24px; /* גודל גופן בולט */
-            font-weight: bold; /* כתב מודגש */
-            color: #ffcc00; /* צבע צהוב-זהב יוקרתי */
-            padding: 0 20px 25px; /* מרווח פנימי */
-            display: flex; /* תצוגת פלקס ליישור האייקון והטקסט */
-            align-items: center; /* יישור אנכי למרכז */
-            gap: 12px; /* רווח בין האייקון לטקסט */
-            border-bottom: 1px solid rgba(255, 204, 0, 0.2); /* קו הפרדה עדין בצהוב שקוף */
-        }
-
-        /* עיצוב רשימת כפתורי התפריט */
-        .sidebar-menu {
-            list-style: none; /* ביטול הנקודות הדיפולטיות של רשימה */
-            margin-top: 20px; /* מרווח מעל הרשימה */
-        }
-
-        /* עיצוב כל קישור בודד בתפריט הצד */
-        .sidebar-menu li a {
-            display: flex; /* יישור אופקי לאייקון ולטקסט */
-            align-items: center; /* יישור למרכז */
-            gap: 15px; /* רווח בין האייקון לטקסט */
-            padding: 14px 20px; /* מרווח פנימי ללחיצה נוחה */
-            color: #b0b0b0; /* צבע טקסט אפור בלתי פעיל */
-            text-decoration: none; /* ביטול קו תחתון של קישור */
-            font-size: 15px; /* גודל טקסט תפריט */
-            transition: all 0.25s ease; /* מעבר חלק בשינוי צבעים */
-            cursor: pointer; /* שינוי הסמן ליד בעת מעבר */
-        }
-
-        /* עיצוב כפתור פעיל (Active) או בעת מעבר עכבר (Hover) */
-        .sidebar-menu li.active a, .sidebar-menu li a:hover {
-            background-color: rgba(255, 204, 0, 0.12); /* רקע צהוב שקוף ועדין */
-            color: #ffcc00; /* שינוי הטקסט והאייקון לצהוב */
-            border-right: 4px solid #ffcc00; /* פס צהוב בולט בימין הקישור */
-        }
-
-        /* עיצוב תיקיית מידע בחלק התחתון של התפריט */
-        .sidebar-footer {
-            padding: 15px; /* מרווח פנימי */
-            font-size: 13px; /* גודל טקסט קטן */
-            background-color: #242424; /* רקע שחור-אפור מעט בהיר יותר */
-            margin: 0 15px; /* רווח מהקצוות */
-            border-radius: 8px; /* פינות מעוגלות */
-            text-align: center; /* יישור הטקסט למרכז */
-            color: #d1d1d1; /* צבע טקסט אפור בהיר */
-            border: 1px solid rgba(255, 204, 0, 0.15); /* מסגרת צהובה עדינה */
-        }
-
-        /* ================= עיצוב התוכן המרכזי (Main Content) ================= */
-        .main-wrapper {
-            flex: 1; /* תפיסת כל שאר המקום הפנוי במסך */
-            display: flex; /* תצוגת פלקס */
-            flex-direction: column; /* סדר אנכי */
-            overflow-y: auto; /* מאפשר גלילה אנכית במידת הצורך */
-        }
-
-        /* עיצוב הסרגל העליון (Header) */
-        .top-header {
+<!DOCTYPE html> <!-- הצהרת תקן HTML5 לדפדפן -->
+<html lang="he" dir="rtl"> <!-- תגית השורש עם הגדרת שפה וכיווניות מימין לשמאל -->
+<head> <!-- פתיחת אזור ההגדרות הטכניות והעיצוביות של הדף -->
+    <meta charset="utf-8" /> <!-- הגדרת קידוד תווים UTF-8 לתמיכה בעברית ובאנגלית -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- התאמת תצוגת הדף למסכים שונים -->
+    <title>@ViewData["Title"]</title> <!-- הצגת כותרת הדף בלשונית הדפדפן -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet"> <!-- טעינת הגופן Rubik מ-Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> <!-- טעינת ספריית האייקונים Font Awesome -->
+    <style> /* פתיחת בלוק הגדרות העיצוב (CSS) */
+        * { /* בחירת כל האלמנטים בדף לאיפוס הגדרות ברירת מחדל */
+            box-sizing: border-box; /* הכללת מסגרת וריווח פנימי בחישוב המידות */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 'Rubik', sans-serif; /* הגדרת משפחת גופנים אחידה ומודרנית */
+            margin: 0; /* איפוס מרווחים חיצוניים */
+            padding: 0; /* איפוס מרווחים פנימיים */
+        } /* סגירת הגדרת כל האלמנטים */
+        body { /* עיצוב גוף הדף הראשי */
+            background-color: #faf9f6; /* צבע רקע שמנת-בהיר תואם לדשבורד */
+            display: flex; /* פריסה גמישה אופקית של סרגל ותוכן */
+            height: 100vh; /* גובה מלא של מסך הדפדפן */
+            overflow: hidden; /* מניעת פסי גלילה חיצוניים כפולים */
+        } /* סגירת עיצוב body */
+        .admin-login-overlay { /* שכבת הרקע של חלונית הכניסה למנהל */
+            position: fixed; /* קיבוע השכבה על גבי כל המסך */
+            inset: 0; /* מתיחה מלאה לכל ארבעת קצוות המסך */
+            background: radial-gradient(circle at top, #fdf5dd 0%, #faf9f6 70%); /* רקע לבן-שמנת עם הילה זהובה רכה מלמעלה */
+            display: flex; /* שימוש ב-Flexbox למרכוז החלונית */
+            align-items: center; /* מרכוז אנכי למרכז המסך */
+            justify-content: center; /* מרכוז אופקי למרכז המסך */
+            padding: 20px; /* ריווח פנימי להגנה על השוליים במסכים צרים */
+            z-index: 9999; /* שכבה עליונה המופיעה מעל הכול */
+        } /* סגירת עיצוב admin-login-overlay */
+        .admin-login-card { /* כרטיסיית ההתחברות הלבנה של המנהל */
             background-color: #ffffff; /* רקע לבן נקי */
-            padding: 15px 30px; /* מרווח פנימי */
-            display: flex; /* פריסת פלקס */
-            justify-content: space-between; /* פיזור אלמנטים לקצוות (ימין ושמאל) */
+            width: 100%; /* רוחב מלא ביחס למסך עד המקסימום */
+            max-width: 420px; /* הגבלת רוחב מקסימלית לכרטיסייה */
+            border-radius: 16px; /* פינות מעוגלות */
+            overflow: hidden; /* חיתוך חלק של תוכן החורג מהפינות העגולות */
+            box-shadow: 0 16px 40px rgba(196, 138, 0, 0.14); /* הצללה רכה בגוון זהב */
+            border: 1px solid #ece6d5; /* מסגרת דקה בגוון שמנת-זהב */
+            direction: ltr; /* כיווניות משמאל לימין עבור הטקסט באנגלית */
+            text-align: left; /* יישור טקסט לצד שמאל */
+        } /* סגירת עיצוב admin-login-card */
+        .admin-login-header { /* כותרת החלק העליון של חלונית ההתחברות */
+            background: linear-gradient(135deg, #e3b02b 0%, #c48a00 100%); /* מעבר צבעים זהב ממותג */
+            color: #ffffff; /* צבע טקסט לבן */
+            padding: 26px; /* ריווח פנימי נדיב */
+            display: flex; /* סידור אייקון וטקסטים בשורה */
             align-items: center; /* יישור אנכי למרכז */
-            border-bottom: 2px solid #ffcc00; /* פס צהוב ממתג מתחת להדר */
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04); /* הצללה קלה מאוד */
-        }
-
-        /* עיצוב אזור הפרופיל בסרגל העליון */
-        .user-profile {
-            display: flex; /* פריסה אופקית */
-            align-items: center; /* יישור למרכז */
-            gap: 12px; /* רווח בין אייקון לשם המשתמש */
-            font-weight: 500; /* עובי גופן בינוני */
-            color: #1a1a1a; /* צבע טקסט כהה */
-        }
-
-        /* צבע האייקון של המשתמש בסרגל העליון */
-        .user-profile i {
+            gap: 14px; /* רווח בין האייקון לכותרת */
+        } /* סגירת עיצוב admin-login-header */
+        .admin-login-header i { /* עיצוב אייקון המנעול בכותרת החלונית */
+            font-size: 24px; /* גודל האייקון */
+            color: #ffffff; /* צבע אייקון לבן */
+            background-color: rgba(255, 255, 255, 0.2); /* רקע לבן שקוף עדין מאחורי האייקון */
+            width: 48px; /* רוחב תיבת האייקון */
+            height: 48px; /* גובה תיבת האייקון */
+            border-radius: 12px; /* פינות מעוגלות */
+            display: flex; /* פריסה גמישה למרכוז האייקון */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: center; /* מרכוז אופקי */
+            flex-shrink: 0; /* מניעת כיווץ תיבת האייקון */
+        } /* סגירת עיצוב admin-login-header i */
+        .admin-login-header h2 { /* כותרת ראשית בתוך חלונית ההתחברות */
+            font-size: 20px; /* גודל גופן הכותרת */
+            font-weight: 700; /* עובי גופן מודגש */
+            margin-bottom: 4px; /* רווח קטן מתחת לכותרת */
+            color: #ffffff; /* טקסט לבן */
+        } /* סגירת עיצוב admin-login-header h2 */
+        .admin-login-header p { /* תת-כותרת בראש חלונית ההתחברות */
+            font-size: 13px; /* גודל גופן קטן */
+            color: rgba(255, 255, 255, 0.92); /* טקסט לבן מעט שקוף */
+            font-weight: 400; /* עובי גופן רגיל */
+        } /* סגירת עיצוב admin-login-header p */
+        .admin-login-body { /* גוף הטופס בתוך חלונית ההתחברות */
+            padding: 28px 26px; /* ריווח פנימי סביב השדות */
+            display: flex; /* סידור גמיש */
+            flex-direction: column; /* סידור השדות אנכית זה מתחת לזה */
+            gap: 16px; /* רווח קבוע בין שדות הטופס */
+            background-color: #ffffff; /* רקע לבן */
+        } /* סגירת עיצוב admin-login-body */
+        .admin-error-box { /* תיבת הודעת השגיאה בתוך חלונית ההתחברות */
+            background-color: #fff2f2; /* רקע אדמדם בהיר */
+            color: #dc3545; /* צבע טקסט אדום */
+            border: 1px solid #f5c2c7; /* מסגרת אדומה דקה */
+            border-radius: 8px; /* פינות מעוגלות */
+            padding: 12px 14px; /* ריווח פנימי */
+            font-size: 13.5px; /* גודל גופן */
+            font-weight: 600; /* הדגשת הודעת השגיאה */
+            display: flex; /* סידור אייקון וטקסט בשורה */
+            align-items: center; /* יישור אנכי למרכז */
+            gap: 10px; /* רווח בין האייקון לטקסט */
+        } /* סגירת עיצוב admin-error-box */
+        .admin-input-group { /* מעטפת לתווית ושדה קלט בודד */
+            display: flex; /* סידור גמיש */
+            flex-direction: column; /* תווית מעל שדה הקלט */
+            gap: 6px; /* רווח קטן בין התווית לשדה */
+        } /* סגירת עיצוב admin-input-group */
+        .admin-input-group label { /* תווית שם השדה */
+            font-size: 13px; /* גודל גופן */
+            font-weight: 600; /* עובי חצי-מודגש */
+            color: #5c5850; /* צבע אפור-חום כהה */
+        } /* סגירת עיצוב label */
+        .admin-input-group input { /* שדה קלט טקסט/אימייל/סיסמה */
+            width: 100%; /* רוחב מלא */
+            padding: 12px 14px; /* ריווח פנימי נוח */
+            border-radius: 8px; /* פינות מעוגלות */
+            border: 1px solid #dcd7ca; /* מסגרת עדינה */
+            background-color: #faf9f6; /* רקע שמנת עדין */
+            color: #3d3b36; /* צבע טקסט קלט */
+            font-size: 14px; /* גודל גופן */
+            outline: none; /* ביטול מסגרת ברירת המחדל של הדפדפן בפוקוס */
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s; /* מעבר חלק בעת פוקוס */
+        } /* סגירת עיצוב input */
+        .admin-input-group input:focus { /* עיצוב שדה הקלט בעת הקלדה/פוקוס */
+            border-color: #e3b02b; /* הדגשת המסגרת בזהב */
+            background-color: #ffffff; /* הבהרת הרקע ללבן */
+            box-shadow: 0 0 0 3px rgba(227, 176, 43, 0.2); /* הילה זהובה עדינה סביב השדה */
+        } /* סגירת עיצוב focus */
+        .btn-admin-submit { /* כפתור ההתחברות הראשי בחלונית */
+            margin-top: 6px; /* מרווח עליון נוסף מעל הכפתור */
+            width: 100%; /* רוחב מלא */
+            padding: 13px; /* ריווח פנימי */
+            border: none; /* ללא מסגרת */
+            border-radius: 10px; /* פינות מעוגלות */
+            background: linear-gradient(135deg, #e3b02b 0%, #c48a00 100%); /* מעבר צבעים זהב ממותג */
+            color: #ffffff; /* טקסט לבן */
+            font-size: 15px; /* גודל גופן */
+            font-weight: 600; /* הדגשת טקסט הכפתור */
+            cursor: pointer; /* סמן יד בלחיצה */
+            box-shadow: 0 4px 12px rgba(227, 176, 43, 0.35); /* הצללה זהובה */
+            transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s; /* אנימציה במעבר עכבר */
+            display: flex; /* סידור אייקון וטקסט בשורה */
+            align-items: center; /* מרכוז אנכי */
+            justify-content: center; /* מרכוז אופקי */
+            gap: 8px; /* רווח בין האייקון לטקסט */
+        } /* סגירת עיצוב btn-admin-submit */
+        .btn-admin-submit:hover { /* אפקט מעבר עכבר על כפתור ההתחברות */
+            opacity: 0.96; /* שקיפות קלה */
+            transform: translateY(-1px); /* הרמה קלה כלפי מעלה */
+            box-shadow: 0 6px 16px rgba(227, 176, 43, 0.45); /* חיזוק ההצללה */
+        } /* סגירת עיצוב hover */
+        .admin-back-link { /* אזור הקישור חזרה למסך ההתחברות הראשי */
+            text-align: center; /* מרכוז הקישור */
+            margin-top: 4px; /* רווח עליון קטן */
+        } /* סגירת עיצוב admin-back-link */
+        .admin-back-link a { /* עיצוב טקסט הקישור חזרה */
+            font-size: 13px; /* גודל גופן קטן */
+            color: #858075; /* צבע אפור רך */
+            text-decoration: none; /* ביטול קו תחתון */
+            transition: color 0.15s; /* מעבר צבע חלק */
+        } /* סגירת עיצוב קישור חזרה */
+        .admin-back-link a:hover { /* מעבר עכבר על קישור החזרה */
+            color: #c48a00; /* שינוי לצבע זהב */
+            text-decoration: underline; /* הוספת קו תחתון */
+        } /* סגירת עיצוב hover לקישור */
+        .btn-admin-logout { /* כפתור יציאה מתוך פאנל הניהול */
+            background-color: #fff2f2; /* רקע אדמדם בהיר */
+            color: #dc3545; /* טקסט אדום */
+            border: 1px solid #ffcdd2; /* מסגרת אדומה עדינה */
+            padding: 7px 14px; /* ריווח פנימי */
+            border-radius: 8px; /* פינות מעוגלות */
+            font-size: 13px; /* גודל גופן */
+            font-weight: 600; /* הדגשה */
+            cursor: pointer; /* סמן לחיץ */
+            display: inline-flex; /* סידור אייקון וטקסט בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 6px; /* רווח בין אייקון לטקסט */
+            transition: all 0.2s ease; /* אנימציית מעבר חלקה */
+        } /* סגירת עיצוב btn-admin-logout */
+        .btn-admin-logout:hover { /* מעבר עכבר על כפתור היציאה */
+            background-color: #dc3545; /* רקע אדום מלא */
+            color: #ffffff; /* טקסט לבן */
+        } /* סגירת עיצוב hover לכפתור יציאה */
+        .sidebar { /* עיצוב תפריט הצד בפאנל הניהול */
+            width: 250px; /* רוחב קבוע לסרגל הצד */
+            background-color: #1a1a1a; /* רקע כהה */
+            color: #ffffff; /* טקסט לבן */
+            display: flex; /* פריסה גמישה */
+            flex-direction: column; /* סידור אנכי */
+            justify-content: space-between; /* הצמדת תפריט למעלה וסטטוס למטה */
+            padding: 20px 0; /* ריווח פנימי עליון ותחתון */
+            border-left: 2px solid #ffcc00; /* פס הפרדה צהוב משמאל */
+        } /* סגירת עיצוב sidebar */
+        .sidebar-brand { /* כותרת הלוגו בראש תפריט הצד */
+            font-size: 24px; /* גודל גופן בולט */
+            font-weight: bold; /* טקסט מודגש */
             color: #ffcc00; /* צבע צהוב-זהב */
-        }
-
-        /* מעטפת התוכן של הדשבורד */
-        .dashboard-content {
-            padding: 30px; /* רווח פנימי גדול מסביב ללוח הבקרה */
-            display: flex; /* תצוגה אנכית */
-            flex-direction: column;
-            gap: 25px; /* מרווח קבוע בין השורות והפאנלים */
-        }
-
-        /* ================= עיצוב כרטיסיות מדדים (KPI Cards) ================= */
-        .cards-grid {
-            display: grid; /* פריסת רשת (Grid) */
-            grid-template-columns: repeat(2, 1fr); /* 2 כרטיסיות שוות לאורך כל הרוחב */
-            gap: 20px; /* מרווח בין הכרטיסיות */
-        }
-
-        /* עיצוב כרטיסיית מדד בודדת */
-        .card {
+            padding: 0 20px 25px; /* ריווח פנימי */
+            display: flex; /* סידור אייקון וטקסט בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 12px; /* רווח בין אייקון לטקסט */
+            border-bottom: 1px solid rgba(255, 204, 0, 0.2); /* קו הפרדה תחתון שקוף חלקית */
+        } /* סגירת עיצוב sidebar-brand */
+        .sidebar-menu { /* רשימת כפתורי הניווט בתפריט */
+            list-style: none; /* הסרת נקודות הרשימה */
+            margin-top: 20px; /* רווח עליון */
+        } /* סגירת עיצוב sidebar-menu */
+        .sidebar-menu li a { /* עיצוב קישור בודד בתפריט הצד */
+            display: flex; /* סידור אייקון וטקסט בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 15px; /* רווח בין האייקון לטקסט */
+            padding: 14px 20px; /* ריווח פנימי */
+            color: #b0b0b0; /* צבע אפור ברירת מחדל */
+            text-decoration: none; /* הסרת קו תחתון */
+            font-size: 15px; /* גודל גופן */
+            transition: all 0.25s ease; /* מעבר צבע חלק */
+            cursor: pointer; /* סמן לחיץ */
+        } /* סגירת עיצוב sidebar-menu li a */
+        .sidebar-menu li.active a, .sidebar-menu li a:hover { /* עיצוב פריט תפריט פעיל או במעבר עכבר */
+            background-color: rgba(255, 204, 0, 0.12); /* רקע צהוב שקוף עדין */
+            color: #ffcc00; /* טקסט ואייקון צהובים */
+            border-right: 4px solid #ffcc00; /* פס סימון צהוב מימין */
+        } /* סגירת עיצוב active/hover */
+        .sidebar-footer { /* תיבת סטטוס החיבור בתחתית סרגל הצד */
+            padding: 15px; /* ריווח פנימי */
+            font-size: 13px; /* גודל גופן קטן */
+            background-color: #242424; /* רקע אפור כהה */
+            margin: 0 15px; /* מרווח מהצדדים */
+            border-radius: 8px; /* פינות מעוגלות */
+            text-align: center; /* מרכוז הטקסט */
+            color: #d1d1d1; /* צבע טקסט בהיר */
+            border: 1px solid rgba(255, 204, 0, 0.15); /* מסגרת צהובה עדינה */
+        } /* סגירת עיצוב sidebar-footer */
+        .main-wrapper { /* מעטפת התוכן המרכזי */
+            flex: 1; /* מילוי יתרת הרוחב במסך */
+            display: flex; /* פריסה גמישה */
+            flex-direction: column; /* סידור מלמעלה למטה */
+            overflow-y: auto; /* גלילה אנכית בעת הצורך */
+        } /* סגירת עיצוב main-wrapper */
+        .top-header { /* סרגל עליון בתוך פאנל הניהול */
             background-color: #ffffff; /* רקע לבן */
-            padding: 22px; /* מרווח פנימי */
-            border-radius: 12px; /* פינות מעוגלות */
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04); /* הצללה רכה */
-            border-top: 4px solid #ffcc00; /* פס צהוב בולט בראש הכרטיסייה */
-            display: flex; /* סדר אנכי */
-            flex-direction: column;
-            gap: 10px; /* רווח בין כותרת למספר */
-            transition: transform 0.2s ease; /* אפקט תנועה חלק ב-Hover */
-        }
-
-        /* אפקט הטיפוס הקל במעבר עכבר על כרטיסייה */
-        .card:hover {
-            transform: translateY(-3px); /* הילקחות 3 פיקסלים למעלה */
-        }
-
-        /* כותרת הכרטיסייה */
-        .card-title {
-            font-size: 14px; /* גודל טקסט כותרת */
-            color: #666666; /* אפור בינוני */
-            font-weight: 500;
-        }
-
-        /* ערך הנתון הבולט בכרטיסייה */
-        .card-value {
-            font-size: 30px; /* גודל פונט ענק ומודגש */
-            font-weight: 700;
-            color: #1a1a1a; /* צבע כהה */
-        }
-
-        /* טקסט נלווה קטן ליד המספר */
-        .card-value span {
-            font-size: 15px; /* גודל טקסט מוקטן */
-            color: #888888; /* צבע אפור */
-            font-weight: 400;
-        }
-
-        /* ================= פאנל לבן מעוצב עטיפה לטבלה ולסטטוס ================= */
-        .panel {
+            padding: 15px 30px; /* ריווח פנימי */
+            display: flex; /* סידור אופקי */
+            justify-content: space-between; /* הצמדה לשני הקצוות */
+            align-items: center; /* מרכוז אנכי */
+            border-bottom: 2px solid #ffcc00; /* קו תחתון צהוב */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04); /* הצללה עדינה */
+        } /* סגירת עיצוב top-header */
+        .user-profile { /* תיבת תצוגת פרטי המנהל בסרגל העליון */
+            display: flex; /* סידור בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 12px; /* רווח בין האייקון לטקסט */
+            font-weight: 500; /* עובי בינוני */
+            color: #1a1a1a; /* טקסט כהה */
+        } /* סגירת עיצוב user-profile */
+        .user-profile i { /* אייקון הפרופיל בסרגל העליון */
+            color: #ffcc00; /* צבע צהוב-זהב */
+        } /* סגירת עיצוב user-profile i */
+        .dashboard-content { /* אזור התוכן הפנימי של פאנל הניהול */
+            padding: 30px; /* ריווח פנימי מכל הכיוונים */
+            display: flex; /* פריסה גמישה */
+            flex-direction: column; /* סידור אנכי */
+            gap: 25px; /* רווח בין כרטיסים לפאנלים */
+        } /* סגירת עיצוב dashboard-content */
+        .cards-grid { /* רשת כרטיסיות המדדים העליונות */
+            display: grid; /* פריסת רשת */
+            grid-template-columns: repeat(2, 1fr); /* 2 עמודות ברוחב שווה */
+            gap: 20px; /* רווח בין הכרטיסיות */
+        } /* סגירת עיצוב cards-grid */
+        .card { /* עיצוב כרטיסיית מדד בודדת */
             background-color: #ffffff; /* רקע לבן */
-            padding: 22px; /* מרווח פנימי */
+            padding: 22px; /* ריווח פנימי */
             border-radius: 12px; /* פינות מעוגלות */
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04); /* הצללה */
-            border: 1px solid #eef0f4; /* מסגרת דקה מאוד */
-            width: 100%; /* תפיסת 100% מרוחב המסך הזמין */
-        }
-
-        /* כותרת הפאנל */
-        .panel-header {
-            display: flex; /* פריסה אופקית */
-            justify-content: space-between; /* פיזור לקצוות */
-            align-items: center; /* יישור אנכי למרכז */
-            margin-bottom: 20px; /* רווח מתוכן הפאנל */
-            padding-bottom: 12px; /* רווח מעל קו ההפרדה */
-            border-bottom: 2px solid #f4f5f8; /* קו הפרדה תחתי עדין */
-        }
-
-        /* טקסט כותרת הפאנל */
-        .panel-title {
-            font-size: 18px; /* גודל פונט */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04); /* הצללה עדינה */
+            border-top: 4px solid #ffcc00; /* פס צהוב עליון */
+            display: flex; /* פריסה גמישה */
+            flex-direction: column; /* סידור אנכי */
+            gap: 10px; /* רווח בין הכותרת לערך */
+            transition: transform 0.2s ease; /* אנימציה במעבר עכבר */
+        } /* סגירת עיצוב card */
+        .card:hover { /* אפקט מעבר עכבר על כרטיסייה */
+            transform: translateY(-3px); /* הרמה קלה כלפי מעלה */
+        } /* סגירת עיצוב card:hover */
+        .card-title { /* כותרת המדד בכרטיסייה */
+            font-size: 14px; /* גודל גופן */
+            color: #666666; /* צבע אפור */
+            font-weight: 500; /* עובי בינוני */
+        } /* סגירת עיצוב card-title */
+        .card-value { /* ערך המדד המספרי בכרטיסייה */
+            font-size: 30px; /* גודל גופן גדול */
             font-weight: 700; /* מודגש */
             color: #1a1a1a; /* צבע כהה */
-            display: flex; /* יישור אייקון וטקסט */
-            align-items: center;
-            gap: 10px; /* רווח בין אייקון לכותרת */
-        }
-
-        /* אייקון בכותרת הפאנל */
-        .panel-title i {
-            color: #e6b800; /* צבע צהוב-זהב */
-        }
-
-        /* ================= עיצוב הטבלה בשילוב צהוב-שחור ================= */
-        table {
-            width: 100%; /* תפיסת כל רוחב הפאנל */
-            border-collapse: collapse; /* איחוד שוליים בין תאים */
-            text-align: right; /* יישור טקסט לימין (RTL) */
-        }
-
-        /* כותרי העמודות של הטבלה */
-        th {
-            background-color: #1a1a1a; /* רקע שחור-פחם כהה */
-            color: #ffcc00; /* טקסט הכותרות בצהוב בולט */
-            padding: 14px 18px; /* מרווח פנימי בתא */
-            font-size: 14px; /* גודל טקסט */
-            font-weight: 600; /* מודגש בינוני */
-        }
-
-        /* עיגול פינה ימנית עליונה של כותרת הטבלה */
-        th:first-child {
-            border-top-right-radius: 8px;
-            border-bottom-right-radius: 8px;
-        }
-
-        /* עיגול פינה שמאלית עליונה של כותרת הטבלה */
-        th:last-child {
-            border-top-left-radius: 8px;
-            border-bottom-left-radius: 8px;
-        }
-
-        /* תאי נתונים בטבלה */
-        td {
-            padding: 16px 18px; /* מרווח פנימי בתא */
+        } /* סגירת עיצוב card-value */
+        .card-value span { /* טקסט היחידה שליד המספר */
+            font-size: 15px; /* גודל גופן קטן יותר */
+            color: #888888; /* צבע אפור בהיר */
+            font-weight: 400; /* עובי רגיל */
+        } /* סגירת עיצוב card-value span */
+        .panel { /* פאנל לבן עוטף לטבלת הנתונים */
+            background-color: #ffffff; /* רקע לבן */
+            padding: 22px; /* ריווח פנימי */
+            border-radius: 12px; /* פינות מעוגלות */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04); /* הצללה עדינה */
+            border: 1px solid #eef0f4; /* מסגרת דקה */
+            width: 100%; /* רוחב מלא */
+        } /* סגירת עיצוב panel */
+        .panel-header { /* כותרת הפאנל */
+            display: flex; /* סידור אופקי */
+            justify-content: space-between; /* פיזור לצדדים */
+            align-items: center; /* מרכוז אנכי */
+            margin-bottom: 20px; /* רווח תחתון */
+            padding-bottom: 12px; /* ריווח תחתון לפני קו ההפרדה */
+            border-bottom: 2px solid #f4f5f8; /* קו הפרדה תחתון */
+        } /* סגירת עיצוב panel-header */
+        .panel-title { /* טקסט כותרת הפאנל */
+            font-size: 18px; /* גודל גופן */
+            font-weight: 700; /* מודגש */
+            color: #1a1a1a; /* צבע כהה */
+            display: flex; /* סידור אייקון וטקסט בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 10px; /* רווח בין האייקון לכותרת */
+        } /* סגירת עיצוב panel-title */
+        .panel-title i { /* אייקון בכותרת הפאנל */
+            color: #e6b800; /* צבע זהב */
+        } /* סגירת עיצוב panel-title i */
+        table { /* עיצוב כללי של הטבלאות */
+            width: 100%; /* רוחב מלא של הפאנל */
+            border-collapse: collapse; /* איחוד גבולות תאים */
+            text-align: right; /* יישור טקסט לימין */
+        } /* סגירת עיצוב table */
+        th { /* כותרות עמודות הטבלה */
+            background-color: #1a1a1a; /* רקע כהה */
+            color: #ffcc00; /* טקסט צהוב */
+            padding: 14px 18px; /* ריווח פנימי */
+            font-size: 14px; /* גודל גופן */
+            font-weight: 600; /* מודגש */
+        } /* סגירת עיצוב th */
+        th:first-child { /* עיצוב התא הימני הראשון בכותרת הטבלה */
+            border-top-right-radius: 8px; /* עיגול פינה ימנית עליונה */
+            border-bottom-right-radius: 8px; /* עיגול פינה ימנית תחתונה */
+        } /* סגירת עיצוב th:first-child */
+        th:last-child { /* עיצוב התא השמאלי האחרון בכותרת הטבלה */
+            border-top-left-radius: 8px; /* עיגול פינה שמאלית עליונה */
+            border-bottom-left-radius: 8px; /* עיגול פינה שמאלית תחתונה */
+        } /* סגירת עיצוב th:last-child */
+        td { /* תאי תוכן בטבלה */
+            padding: 16px 18px; /* ריווח פנימי */
             font-size: 14px; /* גודל גופן */
             color: #333333; /* צבע טקסט */
-            border-bottom: 1px solid #f0f0f0; /* קו הפרדה עדין בין השורות */
-        }
-
-        /* היילייט צהבהב במעבר עכבר על שורה בטבלה */
-        tr:hover td {
-            background-color: #fffdf0; /* רקע צהוב-בהיר ועדין במעבר עכבר */
-        }
-
-        /* תגית סטטוס "פעיל" במראה מותאם בצהוב/זהב */
-        .badge-active {
+            border-bottom: 1px solid #f0f0f0; /* קו הפרדה עדין בין שורות */
+        } /* סגירת עיצוב td */
+        tr:hover td { /* אפקט מעבר עכבר על שורה בטבלה */
+            background-color: #fffdf0; /* הדגשה צהבהבה בהירה לשורה */
+        } /* סגירת עיצוב tr:hover td */
+        .badge-active { /* תגית סטטוס פעיל/מחובר */
             background-color: #fff8d6; /* רקע צהבהב בהיר */
-            color: #997a00; /* טקסט מוזהב כהה */
-            border: 1px solid #ffe680; /* גבול צהוב עדין */
-            padding: 4px 12px; /* רווח פנימי לתגית */
-            border-radius: 20px; /* עיגול תגית מלא */
-            font-size: 12px; /* גודל טקסט קטן */
-            font-weight: 700; /* כתב מודגש */
-        }
-
-        /* עיצוב כפתור מחיקה יוקרתי באדום עדין עם אפקט Hover */
-        .btn-delete {
+            color: #997a00; /* טקסט זהב כהה */
+            border: 1px solid #ffe680; /* מסגרת צהובה עדינה */
+            padding: 4px 12px; /* ריווח פנימי */
+            border-radius: 20px; /* צורת קפסולה עגולה */
+            font-size: 12px; /* גודל גופן קטן */
+            font-weight: 700; /* טקסט מודגש */
+        } /* סגירת עיצוב badge-active */
+        .btn-delete { /* כפתור מחיקת משתמש בטבלה */
             background-color: #fff2f2; /* רקע אדום בהיר מאוד */
-            color: #dc3545; /* צבע טקסט אדום */
-            border: 1px solid #ffcdd2; /* מסגרת אדומה עדינה */
-            padding: 6px 14px; /* רווח פנימי לנוחות לחיצה */
+            color: #dc3545; /* טקסט אדום */
+            border: 1px solid #ffcdd2; /* מסגרת אדומה בהירה */
+            padding: 6px 14px; /* ריווח פנימי */
             border-radius: 6px; /* פינות מעוגלות */
-            font-size: 13px; /* גודל טקסט */
-            font-weight: 500; /* עובי גופן */
-            cursor: pointer; /* סמן עכבר בלחיצה */
-            transition: all 0.2s ease; /* אפקט מעבר חלק בשינוי צבע */
-            display: inline-flex; /* סידור אופקי לאייקון ולטקסט */
-            align-items: center; /* יישור אנכי למרכז */
-            gap: 6px; /* רווח בין אייקון הפח לטקסט */
-        }
-
-        /* שינוי עיצוב כפתור מחיקה בעת מעבר עכבר (Hover) */
-        .btn-delete:hover {
+            font-size: 13px; /* גודל גופן */
+            font-weight: 500; /* עובי בינוני */
+            cursor: pointer; /* סמן לחיץ */
+            transition: all 0.2s ease; /* מעבר צבע חלק */
+            display: inline-flex; /* סידור אייקון וטקסט בשורה */
+            align-items: center; /* מרכוז אנכי */
+            gap: 6px; /* רווח בין האייקון לטקסט */
+        } /* סגירת עיצוב btn-delete */
+        .btn-delete:hover { /* אפקט מעבר עכבר על כפתור המחיקה */
             background-color: #dc3545; /* רקע אדום בולט */
             color: #ffffff; /* טקסט לבן */
             border-color: #dc3545; /* מסגרת אדומה */
-        }
-
-        /* סדר ויישור אופקי בתאי הסטטוס והפעולות */
-        .action-cell {
-            display: flex; /* סידור פלקס אופקי */
-            align-items: center; /* יישור אנכי למרכז */
-            gap: 12px; /* רווח בין תגית "פעיל" לכפתור המחיקה */
-        }
-
-        /* מחלקה להסתרת לשונית לא פעילה */
-        .tab-content {
-            display: none;
-        }
-
-        /* מחלקה להצגת לשונית פעילה */
-        .tab-content.active {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-    </style>
-</head>
-<body>
-
-    <!-- ==================== סרגל צדדי (Sidebar) ==================== -->
-    <div class="sidebar">
-        <div>
-            <!-- לוגו / מיתוג ראש התפריט -->
-            <div class="sidebar-brand">
-                <i class="fa-solid fa-shield-halved"></i> מערכת ניהול
-            </div>
-
-            <!-- תפריט הניווט הראשי בלשוניות (Tabs) -->
-            <ul class="sidebar-menu">
-                @* פריט תפריט 1: תמונת מצב (פעיל כברירת מחדל) *@
-                <li id="tab-overview-btn" class="active" onclick="switchTab('overview')">
-                    <a><i class="fa-solid fa-chart-pie"></i> תמונת מצב</a>
-                </li>
-                @* פריט תפריט 2: סטטוס שרת *@
-                <li id="tab-status-btn" onclick="switchTab('status')">
-                    <a><i class="fa-solid fa-server"></i> סטטוס שרת</a>
-                </li>
-            </ul>
-        </div>
-
-        <!-- פוטר תחתון בתפריט הצד -->
-        <div class="sidebar-footer">
-            <i class="fa-solid fa-circle-check" style="color: #ffcc00;"></i> מחובר ל-PostgreSQL
-        </div>
-    </div>
-
-    <!-- ==================== תוכן מרכזי (Main Wrapper) ==================== -->
-    <div class="main-wrapper">
-        
-        <!-- סרגל עליון (Top Header) -->
-        <div class="top-header">
-            <!-- פרטי משתמש מחובר -->
-            <div class="user-profile">
-                <i class="fa-solid fa-circle-user fa-2xl"></i>
-                <span>שלום, מנהל מערכת</span>
-            </div>
-            <!-- כפתור התראות פעמון -->
-            <div>
-                <i class="fa-regular fa-bell fa-lg" style="color: #1a1a1a; cursor: pointer;"></i>
-            </div>
-        </div>
-
-        <!-- אזור תוכן הדשבורד -->
-        <div class="dashboard-content">
-            
-            <!-- ================= לשונית 1: תמונת מצב (ללא סטטוס שרת!) ================= -->
-            <div id="tab-overview" class="tab-content active">
-                
-                <!-- כרטיסיות מדדים מובילות (KPI Cards) -->
-                <div class="cards-grid">
-                    
-                    <!-- כרטיסייה 1: שליפת כמות המשתמשים מ-PostgreSQL באמצעות Razor -->
-                    <div class="card">
-                        <div class="card-title">משתמשים רשומים במערכת</div>
-                        <div class="card-value">@Model.TotalUsers <span>משתמשים</span></div>
-                    </div>
-
-                    <!-- כרטיסייה 2: אינדיקטור חיבור בסיס נתונים -->
-                    <div class="card">
-                        <div class="card-title">סטטוס PostgreSQL</div>
-                        <div class="card-value" style="color: #28a745; font-size: 22px;">מחובר ופעיל</div>
-                    </div>
-
-                </div>
-
-                <!-- פאנל טבלת משתמשים ברוחב מלא (100%) -->
-                <div class="panel">
-                    <div class="panel-header">
-                        <div class="panel-title">
-                            <i class="fa-solid fa-users-gear"></i> משתמשים אחרונים שנרשמו
-                        </div>
-                    </div>
-
-                    <!-- טבלת נתוני המשתמשים האמיתיים מ-PostgreSQL -->
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>#ID</th>
-                                <th>שם מלא</th>
-                                <th>שם משתמש</th>
-                                <th>אימייל</th>
-                                <th>סטטוס ופעולות</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @* בדיקה: אם קיימים משתמשים שנשלפו מ-PostgreSQL, נציג אותם בלולאה *@
-                            @if (Model.RecentUsers != null && Model.RecentUsers.Count > 0)
-                            {
-                                @* לולאת Razor השרתית: עוברת על כל משתמש אמיתי מ-PostgreSQL ומציגה אותו בטבלה *@
-                                @foreach (var user in Model.RecentUsers)
-                                {
-                                    <tr>
-                                        @* הצגת מזהה המשתמש הבלעדי מתוך ה-DB *@
-                                        <td><strong>#@user.Id</strong></td>
-                                        @* הצגת השם המלא של המשתמש *@
-                                        <td>@user.FullName</td>
-                                        @* הצגת שם המשתמש למערכת *@
-                                        <td>@user.Username</td>
-                                        @* הצגת כתובת הדוא"ל *@
-                                        <td>@user.Email</td>
-                                        @* תא המכיל גם תגית סטטוס וגם כפתור מחיקה *@
-                                        <td>
-                                            <div class="action-cell">
-                                                @* תגית סטטוס פעיל *@
-                                                <span class="badge-active">פעיל</span>
-                                                
-                                                @* טופס שליחת בקשת POST לשרת למחיקת המשתמש הספציפי לפי ה-ID שלו *@
-                                                <form method="post" asp-page-handler="Delete" asp-route-id="@user.Id" onsubmit="return confirm('האם אתה בטוח שברצונך למחוק משתמש זה מ-PostgreSQL?');">
-                                                    @* כפתור מחיקה מעוצב הכולל אייקון פח אשפה *@
-                                                    <button type="submit" class="btn-delete">
-                                                        <i class="fa-regular fa-trash-can"></i> מחיקה
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                }
-                            }
-                            else
-                            {
-                                @* הודעה במידה ובסיס הנתונים עדיין ריק או לא החזיר שורות *@
-                                <tr>
-                                    <td colspan="5" style="text-align: center; padding: 20px; color: #888;">
-                                        לא נמצאו משתמשים בבסיס הנתונים
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-
-            </div>
-
-            <!-- ================= לשונית 2: סטטוס שרת (מוצג רק בלחיצה בתפריט הצד!) ================= -->
-            <div id="tab-status" class="tab-content">
-                
-                <div class="panel">
-                    <div class="panel-header">
-                        <div class="panel-title">
-                            <i class="fa-solid fa-server"></i> סטטוס שרת ומסד נתונים
-                        </div>
-                    </div>
-
-                    <!-- טבלת נתוני סטטוס השרת -->
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>סוג מסד נתונים</th>
-                                <th>מצב מסד נתונים</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>PostgreSQL</strong></td>
-                                <td><span class="badge-active">מחובר תקין</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-            </div>
-
-        </div>
-    </div>
-
-    <!-- סקריפט מעבר בלחיצה בין הכרטיסיות בתפריט הניווט הצידי -->
-    <script>
-        function switchTab(tabName) {
-            // הסרת מחלקת active מכל התפריטים
-            document.getElementById('tab-overview-btn').classList.remove('active');
-            document.getElementById('tab-status-btn').classList.remove('active');
-
-            // הסרת מחלקת active מכל התוכן
-            document.getElementById('tab-overview').classList.remove('active');
-            document.getElementById('tab-status').classList.remove('active');
-
-            // הפעלת התפריט והתוכן שנבחרו
-            if (tabName === 'overview') {
-                document.getElementById('tab-overview-btn').classList.add('active');
-                document.getElementById('tab-overview').classList.add('active');
-            } else if (tabName === 'status') {
-                document.getElementById('tab-status-btn').classList.add('active');
-                document.getElementById('tab-status').classList.add('active');
-            }
-        }
-    </script>
-</body>
-</html>
+        } /* סגירת עיצוב btn-delete:hover */
+        .action-cell { /* תיבה לסידור אופקי של תגית הסטטוס וכפתור המחיקה */
+            display: flex; /* סידור אופקי */
+            align-items: center; /* מרכוז אנכי */
+            gap: 12px; /* רווח בין הפריטים */
+        } /* סגירת עיצוב action-cell */
+        .tab-content { /* מצב ברירת מחדל של לשונית תוכן (מוסתר) */
+            display: none; /* הסתרת לשונית לא פעילה */
+        } /* סגירת עיצוב tab-content */
+        .tab-content.active { /* מצב פעיל של לשונית תוכן */
+            display: flex; /* הצגת הלשונית */
+            flex-direction: column; /* סידור הפאנלים זה מתחת לזה */
+            gap: 25px; /* רווח בין האלמנטים בלשונית */
+        } /* סגירת עיצוב tab-content.active */
+    </style> <!-- סגירת בלוק העיצוב CSS -->
+</head> <!-- סגירת אזור ההגדרות העליון -->
+<body> <!-- פתיחת גוף המסמך -->
+@if (!Model.IsAdminAuthenticated) @* בדיקה האם המנהל טרם הזין פרטים ואומת בשרת *@
+{ @* פתיחת בלוק התצוגה עבור משתמש לא מאומת *@
+    <div class="admin-login-overlay" dir="ltr"> <!-- שכבת הרקע של חלונית הכניסה באנגלית -->
+        <div class="admin-login-card"> <!-- כרטיסיית ההתחברות הלבנה -->
+            <div class="admin-login-header"> <!-- כותרת החלונית בצבע זהב -->
+                <i class="fa-solid fa-lock"></i> <!-- אייקון מנעול -->
+                <div> <!-- מעטפת לטקסט הכותרת -->
+                    <h2>Admin Panel Login</h2> <!-- כותרת ראשית באנגלית -->
+                    <p>Restricted to system administrator only</p> <!-- הסבר קצר באנגלית -->
+                </div> <!-- סגירת מעטפת הכותרת -->
+            </div> <!-- סגירת ראש החלונית -->
+            <form method="post" asp-page-handler="AdminLogin" class="admin-login-body"> <!-- טופס שליחת פרטי ההתחברות למתודת OnPostAdminLogin -->
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage)) @* בדיקה אם קיימת הודעת שגיאה להצגה *@
+                { @* פתיחת בלוק הצגת השגיאה *@
+                    <div class="admin-error-box"> <!-- תיבת הודעת השגיאה האדומה -->
+                        <i class="fa-solid fa-circle-exclamation"></i> <!-- אייקון סימן קריאה -->
+                        <span>@Model.ErrorMessage</span> <!-- הצגת טקסט השגיאה מהשרת -->
+                    </div> <!-- סגירת תיבת השגיאה -->
+                } @* סגירת תנאי הודעת השגיאה *@
+                <div class="admin-input-group"> <!-- קבוצת שדה אימייל המנהל -->
+                    <label for="InputEmail">Admin Email</label> <!-- תווית שדה האימייל -->
+                    <input type="email" id="InputEmail" name="InputEmail" value="@Model.InputEmail" placeholder="Enter admin email" required autofocus /> <!-- שדה קלט לאימייל המנהל -->
+                </div> <!-- סגירת קבוצת האימייל -->
+                <div class="admin-input-group"> <!-- קבוצת שדה הסיסמה -->
+                    <label for="InputPassword">Password</label> <!-- תווית שדה הסיסמה -->
+                    <input type="password" id="InputPassword" name="InputPassword" placeholder="Enter admin password" required /> <!-- שדה קלט לסיסמה מוסתרת -->
+                </div> <!-- סגירת קבוצת הסיסמה -->
+                <button type="submit" class="btn-admin-submit"> <!-- כפתור שליחת הטופס -->
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In to Admin Panel <!-- אייקון וטקסט הכפתור -->
+                </button> <!-- סגירת כפתור ההתחברות -->
+                <div class="admin-back-link"> <!-- מעטפת קישור החזרה -->
+                    <a href="/Index">Back to Main Login</a> <!-- קישור חזרה למסך ההתחברות הרגיל -->
+                </div> <!-- סגירת מעטפת קישור החזרה -->
+            </form> <!-- סגירת טופס ההתחברות -->
+        </div> <!-- סגירת כרטיסיית ההתחברות -->
+    </div> <!-- סגירת שכבת חלונית הכניסה -->
+} @* סגירת תנאי משתמש לא מאומת *@
+else @* במקרה שהמנהל אומת בהצלחה ב-Session *@
+{ @* פתיחת בלוק תצוגת פאנל הניהול המלא *@
+    <div class="sidebar"> <!-- סרגל ניווט צדדי -->
+        <div> <!-- מעטפת החלק העליון של הסרגל -->
+            <div class="sidebar-brand"> <!-- כותרת המותג בסרגל -->
+                <i class="fa-solid fa-shield-halved"></i> מערכת ניהול <!-- אייקון מגן ושם הפאנל -->
+            </div> <!-- סגירת כותרת המותג -->
+            <ul class="sidebar-menu"> <!-- רשימת לשוניות הניווט -->
+                <li id="tab-overview-btn" class="active" onclick="switchTab('overview')"> <!-- לשונית תמונת מצב (פעילה כברירת מחדל) -->
+                    <a><i class="fa-solid fa-chart-pie"></i> תמונת מצב</a> <!-- קישור ואייקון תמונת מצב -->
+                </li> <!-- סגירת פריט תמונת מצב -->
+                <li id="tab-status-btn" onclick="switchTab('status')"> <!-- לשונית סטטוס שרת -->
+                    <a><i class="fa-solid fa-server"></i> סטטוס שרת</a> <!-- קישור ואייקון סטטוס שרת -->
+                </li> <!-- סגירת פריט סטטוס שרת -->
+            </ul> <!-- סגירת רשימת התפריט -->
+        </div> <!-- סגירת החלק העליון של הסרגל -->
+        <div class="sidebar-footer"> <!-- תיבת סטטוס החיבור בתחתית הסרגל -->
+            <i class="fa-solid fa-circle-check" style="color: #ffcc00;"></i> @Model.DatabaseStatus (PostgreSQL) <!-- הצגת סטטוס החיבור האמיתי מהשרת -->
+        </div> <!-- סגירת תחתית הסרגל -->
+    </div> <!-- סגירת סרגל הצד -->
+    <div class="main-wrapper"> <!-- אזור התוכן המרכזי -->
+        <div class="top-header"> <!-- סרגל עליון -->
+            <div class="user-profile"> <!-- פרטי המנהל המחובר -->
+                <i class="fa-solid fa-circle-user fa-2xl"></i> <!-- אייקון פרופיל -->
+                <span>שלום, מנהל מערכת</span> <!-- ברכת שלום למנהל -->
+            </div> <!-- סגירת פרטי המנהל -->
+            <form method="post" asp-page-handler="AdminLogout"> <!-- טופס יציאה ממצב ניהול -->
+                <button type="submit" class="btn-admin-logout"> <!-- כפתור התנתקות מפאנל הניהול -->
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> יציאה מניהול <!-- אייקון וטקסט יציאה -->
+                </button> <!-- סגירת כפתור היציאה -->
+            </form> <!-- סגירת טופס היציאה -->
+        </div> <!-- סגירת הסרגל העליון -->
+        <div class="dashboard-content"> <!-- מעטפת תוכן הדשבורד -->
+            <div id="tab-overview" class="tab-content active"> <!-- לשונית 1: תמונת מצב -->
+                <div class="cards-grid"> <!-- רשת כרטיסיות המדדים -->
+                    <div class="card"> <!-- כרטיסיית כמות משתמשים -->
+                        <div class="card-title">משתמשים רשומים במערכת</div> <!-- כותרת הכרטיסייה -->
+                        <div class="card-value">@Model.TotalUsers <span>משתמשים</span></div> <!-- הצגת מספר המשתמשים האמיתי מהמסד -->
+                    </div> <!-- סגירת כרטיסיית כמות משתמשים -->
+                    <div class="card"> <!-- כרטיסיית סטטוס מסד הנתונים -->
+                        <div class="card-title">סטטוס PostgreSQL</div> <!-- כותרת הכרטיסייה -->
+                        <div class="card-value" style="color: @(Model.DatabaseStatus == "מחובר תקין" ? "#28a745" : "#dc3545"); font-size: 22px;">@Model.DatabaseStatus</div> <!-- הצגת מצב החיבור בצבע ירוק או אדום -->
+                    </div> <!-- סגירת כרטיסיית סטטוס -->
+                </div> <!-- סגירת רשת הכרטיסיות -->
+                <div class="panel"> <!-- פאנל טבלת המשתמשים -->
+                    <div class="panel-header"> <!-- כותרת הפאנל -->
+                        <div class="panel-title"> <!-- טקסט כותרת הפאנל -->
+                            <i class="fa-solid fa-users-gear"></i> משתמשים אחרונים שנרשמו <!-- אייקון וכותרת הטבלה -->
+                        </div> <!-- סגירת טקסט הכותרת -->
+                    </div> <!-- סגירת כותרת הפאנל -->
+                    <table> <!-- טבלת רשימת המשתמשים -->
+                        <thead> <!-- כותרות הטבלה -->
+                            <tr> <!-- שורת הכותרות -->
+                                <th>#ID</th> <!-- עמודת מזהה משתמש -->
+                                <th>שם מלא</th> <!-- עמודת שם מלא -->
+                                <th>שם משתמש</th> <!-- עמודת שם משתמש -->
+                                <th>אימייל</th> <!-- עמודת אימייל -->
+                                <th>סטטוס ופעולות</th> <!-- עמודת סטטוס וכפתור מחיקה -->
+                            </tr> <!-- סגירת שורת הכותרות -->
+                        </thead> <!-- סגירת כותרות הטבלה -->
+                        <tbody> <!-- גוף הטבלה -->
+                            @if (Model.RecentUsers != null && Model.RecentUsers.Count > 0) @* בדיקה האם נמצאו משתמשים במסד *@
+                            { @* פתיחת בלוק הצגת המשתמשים *@
+                                @foreach (var user in Model.RecentUsers) @* לולאה העוברת על כל משתמש שנשלף *@
+                                { @* פתיחת שורת המשתמש *@
+                                    <tr> <!-- שורה עבור משתמש בודד -->
+                                        <td><strong>#@user.Id</strong></td> <!-- הצגת מזהה המשתמש -->
+                                        <td>@user.FullName</td> <!-- הצגת השם המלא -->
+                                        <td>@user.Username</td> <!-- הצגת שם המשתמש -->
+                                        <td>@user.Email</td> <!-- הצגת כתובת האימייל -->
+                                        <td> <!-- תא הסטטוס והפעולות -->
+                                            <div class="action-cell"> <!-- תיבת סידור אופקי -->
+                                                <span class="badge-active">פעיל</span> <!-- תגית סטטוס פעיל -->
+                                                <form method="post" asp-page-handler="Delete" asp-route-id="@user.Id" onsubmit="return confirm('האם אתה בטוח שברצונך למחוק משתמש זה מ-PostgreSQL?');"> <!-- טופס מחיקת משתמש עם אישור מקדים -->
+                                                    <button type="submit" class="btn-delete"> <!-- כפתור שליחת בקשת המחיקה -->
+                                                        <i class="fa-regular fa-trash-can"></i> מחיקה <!-- אייקון פח וטקסט מחיקה -->
+                                                    </button> <!-- סגירת כפתור המחיקה -->
+                                                </form> <!-- סגירת טופס המחיקה -->
+                                            </div> <!-- סגירת תיבת הסידור -->
+                                        </td> <!-- סגירת תא הסטטוס והפעולות -->
+                                    </tr> <!-- סגירת שורת המשתמש -->
+                                } @* סגירת הלולאה *@
+                            } @* סגירת תנאי קיום משתמשים *@
+                            else @* במקרה שאין משתמשים בטבלה *@
+                            { @* פתיחת בלוק טבלה ריקה *@
+                                <tr> <!-- שורת הודעה ריקה -->
+                                    <td colspan="5" style="text-align: center; padding: 20px; color: #888;"> <!-- תא מאוחד לרוחב כל העמודות -->
+                                        לא נמצאו משתמשים בבסיס הנתונים <!-- הודעה שאין משתמשים -->
+                                    </td> <!-- סגירת התא -->
+                                </tr> <!-- סגירת השורה -->
+                            } @* סגירת בלוק טבלה ריקה *@
+                        </tbody> <!-- סגירת גוף הטבלה -->
+                    </table> <!-- סגירת טבלת המשתמשים -->
+                </div> <!-- סגירת פאנל המשתמשים -->
+            </div> <!-- סגירת לשונית תמונת מצב -->
+            <div id="tab-status" class="tab-content"> <!-- לשונית 2: סטטוס שרת -->
+                <div class="panel"> <!-- פאנל טבלת סטטוס השרת -->
+                    <div class="panel-header"> <!-- כותרת הפאנל -->
+                        <div class="panel-title"> <!-- טקסט כותרת הפאנל -->
+                            <i class="fa-solid fa-server"></i> סטטוס שרת ומסד נתונים <!-- אייקון וכותרת -->
+                        </div> <!-- סגירת טקסט הכותרת -->
+                    </div> <!-- סגירת כותרת הפאנל -->
+                    <table> <!-- טבלת סטטוס מסד הנתונים -->
+                        <thead> <!-- כותרות הטבלה -->
+                            <tr> <!-- שורת הכותרות -->
+                                <th>סוג מסד נתונים</th> <!-- עמודת סוג מסד הנתונים -->
+                                <th>מצב מסד נתונים</th> <!-- עמודת מצב החיבור -->
+                            </tr> <!-- סגירת שורת הכותרות -->
+                        </thead> <!-- סגירת כותרות הטבלה -->
+                        <tbody> <!-- גוף הטבלה -->
+                            <tr> <!-- שורת הנתונים -->
+                                <td><strong>@Model.DatabaseType</strong></td> <!-- הצגת סוג המסד מהשרת -->
+                                <td><span class="badge-active">@Model.DatabaseStatus</span></td> <!-- הצגת מצב החיבור האמיתי מהשרת -->
+                            </tr> <!-- סגירת שורת הנתונים -->
+                        </tbody> <!-- סגירת גוף הטבלה -->
+                    </table> <!-- סגירת טבלת הסטטוס -->
+                </div> <!-- סגירת פאנל הסטטוס -->
+            </div> <!-- סגירת לשונית סטטוס שרת -->
+        </div> <!-- סגירת תוכן הדשבורד -->
+    </div> <!-- סגירת אזור התוכן המרכזי -->
+    <script> // פתיחת בלוק קוד JavaScript לניהול המעבר בין הלשוניות
+        function switchTab(tabName) { // פונקציה להחלפת הלשונית הפעילה בתפריט הצדדי
+            document.getElementById('tab-overview-btn').classList.remove('active'); // הסרת סימון פעיל מכפתור תמונת מצב
+            document.getElementById('tab-status-btn').classList.remove('active'); // הסרת סימון פעיל מכפתור סטטוס שרת
+            document.getElementById('tab-overview').classList.remove('active'); // הסתרת תוכן תמונת מצב
+            document.getElementById('tab-status').classList.remove('active'); // הסתרת תוכן סטטוס שרת
+            if (tabName === 'overview') { // בדיקה אם נבחרה לשונית תמונת מצב
+                document.getElementById('tab-overview-btn').classList.add('active'); // הדגשת כפתור תמונת מצב
+                document.getElementById('tab-overview').classList.add('active'); // הצגת תוכן תמונת מצב
+            } else if (tabName === 'status') { // בדיקה אם נבחרה לשונית סטטוס שרת
+                document.getElementById('tab-status-btn').classList.add('active'); // הדגשת כפתור סטטוס שרת
+                document.getElementById('tab-status').classList.add('active'); // הצגת תוכן סטטוס שרת
+            } // סגירת תנאי הבדיקה
+        } // סגירת פונקציית switchTab
+    </script> <!-- סגירת בלוק ה-JavaScript -->
+} @* סגירת בלוק תצוגת פאנל הניהול *@
+</body> <!-- סגירת גוף המסמך -->
+</html> <!-- סגירת תגית השורש -->
