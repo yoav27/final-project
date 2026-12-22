@@ -820,8 +820,8 @@
         </button> <!-- סגירת כפתור ההעלאה -->
         <nav class="nav-menu">
             <!-- תפריט קטגוריות דינמי -->
-            <div class="nav-item active" onclick="filterCategory('all', 'My Files', this)">
-                <!-- קטגוריית כל הקבצים -->
+            <div class="nav-item active" onclick="filterCategory('myfiles', 'My Files', this)">
+                <!-- סינון לקבצים שלי בלבד -->
                 <i class="fa-solid fa-hard-drive"></i> <!-- אייקון כונן -->
                 <span class="hide-on-collapse">My Files</span> <!-- שם הקטגוריה -->
             </div> <!-- סגירת פריט תפריט -->
@@ -841,10 +841,10 @@
                 <i class="fa-solid fa-star"></i> <!-- אייקון כוכב -->
                 <span class="hide-on-collapse">Starred</span> <!-- שם הקטגוריה -->
             </div> <!-- סגירת פריט תפריט -->
-            <div class="nav-item" onclick="filterCategory('recent', 'Recent Uploads', this)">
-                <!-- קטגוריית קבצים אחרונים -->
-                <i class="fa-solid fa-clock-rotate-left"></i> <!-- אייקון שעון -->
-                <span class="hide-on-collapse">Recent</span> <!-- שם הקטגוריה -->
+            <div class="nav-item" onclick="filterCategory('all', 'All Files', this)">
+                <!-- קטגוריית כל הקבצים (שלי ומשותפים) -->
+                <i class="fa-solid fa-layer-group"></i> <!-- אייקון כל הקבצים -->
+                <span class="hide-on-collapse">All Files</span> <!-- שם הקטגוריה -->
             </div> <!-- סגירת פריט תפריט -->
         </nav> <!-- סגירת תפריט הניווט -->
         <!-- תיבת סטטוס נפח אחסון בתחתית הסרגל -->
@@ -885,11 +885,12 @@
                         <!-- עיגול ראשי התיבות של המשתמש -->
                         @Model.UserInitials <!-- ראשי תיבות של המשתמש מחושבות מהאימייל -->
                     </div> <!-- סגירת אווטאר -->
-                    @if (!string.IsNullOrEmpty(Model.CurrentUsername)) @* בדיקה האם קיים שם משתמש להצגה *@
-                    { @* פתיחת בלוק הצגת שם המשתמש *@
+                    <!-- בדיקה האם קיים שם משתמש להצגה -->
+                    @if (!string.IsNullOrEmpty(Model.CurrentUsername))
+                    {
                     <span style="font-size: 12px; font-weight: 700; color: #c48a00;">@Model.CurrentUsername</span>  <!-- הצגת שם המשתמש בזהב מודגש -->
                     <span style="color: #dcd7ca; font-size: 12px;">|</span>  <!-- קו הפרדה עדין בין שם המשתמש לאימייל -->
-                    } @* סגירת בלוק הצגת שם המשתמש *@
+                    }
                     <span class="user-email-text">@Model.UserEmail</span> <!-- אימייל המשתמש המחובר מה-Session -->
                 </div> <!-- סגירת תגית פרופיל -->
                 <!-- כפתור התנתקות והחזרה לדף ההתחברות -->
@@ -938,7 +939,7 @@
                 @foreach (var file in Model.Files)
                     {
                         <!-- כרטיסיית קובץ בודדת הנשלפת מהמסד -->
-                <div class="file-card" data-starred="@file.IsStarred.ToString().ToLower()" data-category="all recent @(file.IsSharedWithMe ? "shared" : "")" onclick="openDetails('@file.Id', '@file.FileName', '@file.ContentType', '@file.FormattedSize', '@file.UploadedAt.ToString("MMM dd, yyyy")', this)">
+                <div class="file-card" data-starred="@file.IsStarred.ToString().ToLower()" data-category="all @(file.IsSharedWithMe ? "shared" : "myfiles")" onclick="openDetails('@file.Id', '@file.FileName', '@file.ContentType', '@file.FormattedSize', '@file.UploadedAt.ToString("MMM dd, yyyy")', this)">
                     <div class="file-card-top">
                         <div class="file-icon-large">
                             @* הצגת אייקון מותאם לפי סוג הקובץ *@
@@ -1134,12 +1135,12 @@
                 closeRenameModal();
             }
         }
-        // סגירה גם בלחיצה על מקש Escape
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                closeShareModal();
-                closeRenameModal();
-            }
+        // סינון ראשוני מיד עם טעינת הדף כדי להציג רק את הקבצים שלי תחת My Files
+        document.addEventListener('DOMContentLoaded', function () {
+            const activeNav = document.querySelector('.nav-item.active'); // איתור הלשונית הפעילה כברירת מחדל
+            if (activeNav) { // אם קיימת לשונית פעילה
+                filterCategory('myfiles', 'My Files', activeNav); // הפעלת הסינון הראשוני
+            } // סגירת תנאי
         });
     </script> <!-- סגירת בלוק ה-JavaScript -->
     <!-- חלונית קופצת (Modal) לשיתוף קובץ -->
@@ -1159,9 +1160,11 @@
                         <label for="shareSelectFile"><i class="fa-solid fa-file"></i> Select File</label>
                         <select id="shareSelectFile" name="fileId" class="modal-input" required>
                             <option value="" disabled selected>Choose a file to share...</option>
-                            @foreach (var file in Model.Files)
+                            <!-- מעבר רק על הקבצים שהמשתמש עצמו העלה (ללא קבצים ששותפו איתו) -->
+                            @foreach (var file in Model.Files.Where(f => !f.IsSharedWithMe))
                             {
                             <option value="@file.Id">@file.FileName (@file.FormattedSize)</option>
+  <!-- הצגת הקובץ ברשימת השיתוף -->
                             }
                         </select>
                     </div>

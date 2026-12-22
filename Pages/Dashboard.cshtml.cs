@@ -13,7 +13,7 @@ namespace final_project.Pages // הגדרת מרחב השמות של דפי הפרויקט
         public bool IsStarred { get; set; } // האם הקובץ מסומן בכוכב
         public DateTime UploadedAt { get; set; } // תאריך ההעלאה
         public bool IsSharedWithMe { get; set; } // האם הקובץ שותף איתי ממשתמש אחר
-        public string SharedPermission { get; set; } = ""; // רמת ההרשאה (view, edit, limited)
+        public string SharedPermission { get; set; } = ""; // רמת ההרשאה (view, download, limited_view, limited_download)
         public string FormattedSize => FileSize < 1024 * 1024 // מאפיין מחושב להצגת גודל הקובץ בפורמט קריא (KB או MB)
             ? $"{(FileSize / 1024.0):F1} KB" // הצגה בקילובייטים אם קטן ממגה-בייט
             : $"{(FileSize / (1024.0 * 1024.0)):F2} MB"; // הצגה במגה-בייט אם גדול יותר
@@ -89,6 +89,18 @@ namespace final_project.Pages // הגדרת מרחב השמות של דפי הפרויקט
             string connectionString = _configuration.GetConnectionString("DefaultConnection")!; // שליפת מחרוזת החיבור
             using var conn = new NpgsqlConnection(connectionString); // יצירת חיבור ל-PostgreSQL
             await conn.OpenAsync(); // פתיחת החיבור
+            // בדיקת בעלות: לוודא שהקובץ אכן שייך למשתמש המחובר (נמצא ב-My Files שלו)
+            string checkOwnerSql = "SELECT COUNT(*) FROM files WHERE id = @fileId AND LOWER(user_email) = LOWER(@senderEmail)"; // שאילתה לבדיקת בעלות על הקובץ
+            using (var ownerCmd = new NpgsqlCommand(checkOwnerSql, conn)) // יצירת פקודת SQL לבדיקה
+            {
+                ownerCmd.Parameters.AddWithValue("fileId", fileId); // מזהה הקובץ שנבחר לשיתוף
+                ownerCmd.Parameters.AddWithValue("senderEmail", emailFromSession); // אימייל המשתמש המחובר
+                long isOwner = (long)(await ownerCmd.ExecuteScalarAsync())!; // בדיקה אם הקובץ שייך לשולח
+                if (isOwner == 0) // אם הקובץ לא שייך למשתמש (למשל קובץ ששותף איתו)
+                {
+                    return RedirectToPage(); // חסימת השיתוף וחזרה לדשבורד
+                }
+            }
             // וידוא שטבלת shared_files קיימת
             string createTableSql = @"
                 CREATE TABLE IF NOT EXISTS shared_files (
